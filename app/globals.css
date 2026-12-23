@@ -1,26 +1,214 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-primary: #ffffff;
+  --bg-secondary: #f4f4f0;
+  --bg-elevated: #ffffff;
+  --bg-obsidian: #0b0b0d;
+  --text-primary: #0b0b0d;
+  --text-secondary: #52525b;
+  --border-hairline: #e4e4e7;
+  --vermilion: #e11d2e;
+}
+
+.dark {
+  --bg-primary: #0b0b0d;
+  --bg-secondary: #141418;
+  --bg-elevated: #111114;
+  --bg-obsidian: #0b0b0d;
+  --text-primary: #f8f8f6;
+  --text-secondary: #a1a1aa;
+  --border-hairline: #27272a;
+  --vermilion: #e11d2e;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-obsidian: #0b0b0d;
+  --color-newsprint: #ffffff;
+  --color-paper: #f4f4f0;
+  --color-vermilion: #e11d2e;
+  --color-slate-ink: #52525b;
+  --color-hairline-light: #e4e4e7;
+  --color-hairline-dark: #27272a;
+
+  --color-surface: var(--bg-primary);
+  --color-surface-muted: var(--bg-secondary);
+  --color-ink: var(--text-primary);
+  --color-ink-muted: var(--text-secondary);
+  --color-hairline: var(--border-hairline);
+
+  --font-display: var(--font-plus-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-editorial: var(--font-newsreader), "Newsreader", Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: #e11d2e;
+    color: #ffffff;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Editorial typography utilities */
+.font-display-tight {
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.font-editorial-deck {
+  font-family: var(--font-editorial);
+  line-height: 1.45;
+}
+
+/* Editorial photo grading */
+.editorial-photo {
+  filter: saturate(92%) contrast(102%);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+}
+
+.group:hover .editorial-photo {
+  filter: saturate(98%) contrast(104%);
+}
+
+/* Strictly reserved for KRONIK & OPINI */
+.editorial-photo-bw {
+  filter: grayscale(100%) contrast(116%) brightness(96%);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+}
+
+.group:hover .editorial-photo-bw {
+  filter: grayscale(20%) contrast(108%) brightness(100%);
+}
+
+/* Subtle pulsing live dot */
+@keyframes livePulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.86);
+  }
+}
+
+.live-dot-pulse {
+  animation: livePulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Clean editorial scrollbar hide for horizontal Fokus strip */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Article body typography */
+.article-prose {
+  font-family: var(--font-sans);
+  font-size: 1.125rem; /* 18px */
+  line-height: 1.78;
+  color: var(--text-primary);
+}
+
+.article-prose p {
+  margin-bottom: 1.45rem;
+}
+
+.article-prose h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.55rem;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.article-prose h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  line-height: 1.28;
+  margin-top: 1.85rem;
+  margin-bottom: 0.75rem;
+}
+
+.article-prose ul {
+  margin-bottom: 1.5rem;
+  padding-left: 1.25rem;
+  list-style-type: square;
+}
+
+.article-prose ul li {
+  margin-bottom: 0.55rem;
+  padding-left: 0.35rem;
+}
+
+.article-prose ul li::marker {
+  color: #e11d2e;
+}
+
+.article-prose blockquote {
+  position: relative;
+  margin: 2.25rem 0;
+  padding: 1.25rem 0 1.25rem 1.75rem;
+  border-left: 3px solid #e11d2e;
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 1.4rem;
+  line-height: 1.45;
+  color: var(--text-primary);
+}
+
+.article-prose blockquote::before {
+  content: "“";
+  position: absolute;
+  left: 1.5rem;
+  top: -0.65rem;
+  font-family: var(--font-editorial);
+  font-size: 3.5rem;
+  line-height: 1;
+  color: #e11d2e;
+  opacity: 0.9;
+}
+
+.article-prose blockquote p {
+  margin-bottom: 0;
+  padding-top: 1.1rem;
+}
+
+.article-prose strong {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.article-prose a {
+  color: #e11d2e;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
