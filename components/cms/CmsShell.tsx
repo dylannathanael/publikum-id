@@ -155,38 +155,6 @@ export function CmsShell({ profile, isDemoMode, children }: CmsShellProps) {
           </div>
 
           <div className="flex items-center gap-2.5 sm:gap-3">
-            {isDemoMode ? (
-              <div className="hidden sm:flex items-center gap-2 border border-[#E4E4E7] dark:border-[#27272A] bg-[#F4F4F0] dark:bg-[#141418] px-2.5 py-1">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#E11D2E]" />
-                <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#52525B] dark:text-[#A1A1AA]">
-                  Demo:
-                </span>
-                <select
-                  aria-label="Ubah peran demo redaksi"
-                  value={activeRole}
-                  onChange={(e) =>
-                    handleDemoRoleSwitch(e.target.value as UserRole)
-                  }
-                  className="bg-transparent font-display text-[11px] font-bold uppercase tracking-[0.05em] focus:outline-none cursor-pointer"
-                >
-                  <option value="pemred" className="text-[#0B0B0D]">
-                    Pemred
-                  </option>
-                  <option value="editor" className="text-[#0B0B0D]">
-                    Editor
-                  </option>
-                  <option value="wartawan" className="text-[#0B0B0D]">
-                    Wartawan
-                  </option>
-                </select>
-              </div>
-            ) : (
-              <span className="hidden sm:inline-flex items-center gap-1.5 border border-[#E4E4E7] dark:border-[#27272A] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.08em]">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                Supabase Live
-              </span>
-            )}
-
             <Link
               href="/"
               className="hidden lg:inline-flex items-center gap-1 text-xs font-medium text-[#52525B] dark:text-[#A1A1AA] hover:text-[#E11D2E] transition-colors"
