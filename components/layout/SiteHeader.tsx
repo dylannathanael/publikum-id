@@ -98,12 +98,12 @@ export function SiteHeader({ articles, breakingArticle }: SiteHeaderProps) {
               {theme === "dark" ? (
                 <>
                   <Sun className="h-3.5 w-3.5 text-[#E11D2E]" />
-                  <span className="hidden md:inline">Newsprint</span>
+                  <span className="hidden md:inline">Mode Terang</span>
                 </>
               ) : (
                 <>
                   <Moon className="h-3.5 w-3.5" />
-                  <span className="hidden md:inline">Obsidian</span>
+                  <span className="hidden md:inline">Mode Gelap</span>
                 </>
               )}
             </button>
