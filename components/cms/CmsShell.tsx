@@ -1,12 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   ArrowUpRight,
   FilePlus2,
   LayoutList,
+  Lock,
   LogOut,
   Moon,
   Sun,
@@ -14,8 +15,12 @@ import {
 } from "lucide-react";
 import { PublikumLockup } from "@/components/brand/PublikumLogo";
 import { useTheme } from "@/components/providers/ThemeProvider";
+import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { Profile, UserRole } from "@/lib/types";
 import { getRoleLabel } from "@/lib/utils";
+
+export const REDAKSI_LOCAL_SESSION_KEY = "publikum_redaksi_session";
 
 interface CmsShellProps {
   profile: Profile;
@@ -27,44 +32,97 @@ export function CmsShell({ profile, isDemoMode, children }: CmsShellProps) {
   const pathname = usePathname();
   const router = useRouter();
   const { theme, toggleTheme } = useTheme();
-  const [switchingRole, setSwitchingRole] = useState(false);
+  const [authorized, setAuthorized] = useState(false);
+  const [activeRole, setActiveRole] = useState<UserRole>(profile.role);
+
+  useEffect(() => {
+    let mounted = true;
+
+    async function verifyAccess() {
+      if (isSupabaseConfigured()) {
+        const supabase = createSupabaseBrowserClient();
+        if (supabase) {
+          const {
+            data: { user },
+          } = await supabase.auth.getUser();
+          if (!user) {
+            router.replace(`/redaksi/login/?redirect=${encodeURIComponent(pathname)}`);
+            return;
+          }
+          if (mounted) setAuthorized(true);
+          return;
+        }
+      }
+
+      // Static / Demo Mode strict session check
+      const savedRole = window.localStorage.getItem(
+        REDAKSI_LOCAL_SESSION_KEY
+      ) as UserRole | null;
+      if (
+        !savedRole ||
+        !["pemred", "editor", "wartawan"].includes(savedRole)
+      ) {
+        router.replace(`/redaksi/login/?redirect=${encodeURIComponent(pathname)}`);
+        return;
+      }
+
+      if (mounted) {
+        setActiveRole(savedRole);
+        setAuthorized(true);
+      }
+    }
+
+    verifyAccess();
+    return () => {
+      mounted = false;
+    };
+  }, [pathname, router]);
 
   const handleLogout = async () => {
-    await fetch("/api/cms/session", { method: "DELETE" });
-    router.push("/redaksi/login");
-    router.refresh();
+    window.localStorage.removeItem(REDAKSI_LOCAL_SESSION_KEY);
+    if (isSupabaseConfigured()) {
+      const supabase = createSupabaseBrowserClient();
+      if (supabase) {
+        await supabase.auth.signOut();
+      }
+    }
+    router.replace("/redaksi/login/");
   };
 
-  const handleDemoRoleSwitch = async (nextRole: UserRole) => {
-    setSwitchingRole(true);
-    try {
-      await fetch("/api/cms/session", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ role: nextRole }),
-      });
-      router.refresh();
-    } finally {
-      setSwitchingRole(false);
-    }
+  const handleDemoRoleSwitch = (nextRole: UserRole) => {
+    window.localStorage.setItem(REDAKSI_LOCAL_SESSION_KEY, nextRole);
+    setActiveRole(nextRole);
   };
+
+  // Block unauthorized visitors from seeing any CMS UI before auth completes
+  if (!authorized) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center bg-[#0B0B0D] text-white px-6 text-center">
+        <Lock className="h-6 w-6 text-[#E11D2E] mb-3" />
+        <p className="font-display text-sm font-extrabold uppercase tracking-[0.12em]">
+          Memverifikasi Akses Redaksi
+        </p>
+        <p className="mt-1 font-mono text-[11px] text-[#A1A1AA]">
+          Mengalihkan ke halaman masuk jika belum terautentikasi...
+        </p>
+      </div>
+    );
+  }
 
   const navItems = [
-    { href: "/redaksi", label: "Antrean Berita", icon: LayoutList },
-    { href: "/redaksi/tulis", label: "Tulis Berita", icon: FilePlus2 },
-    ...(profile.role === "pemred"
-      ? [{ href: "/redaksi/tim", label: "Tim Redaksi", icon: Users }]
+    { href: "/redaksi/", label: "Antrean Berita", icon: LayoutList },
+    { href: "/redaksi/tulis/", label: "Tulis Berita", icon: FilePlus2 },
+    ...(activeRole === "pemred"
+      ? [{ href: "/redaksi/tim/", label: "Tim Redaksi", icon: Users }]
       : []),
   ];
 
   return (
     <div className="min-h-screen flex flex-col bg-surface text-ink">
-      {/* Top Newsroom Utility Bar */}
       <header className="sticky top-0 z-40 border-b border-[#E4E4E7] dark:border-[#27272A] bg-white dark:bg-[#0B0B0D]">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
-          {/* Left: Brand + Desk Nav */}
           <div className="flex items-center gap-6 min-w-0">
-            <Link href="/redaksi" className="flex items-center gap-2.5 shrink-0">
+            <Link href="/redaksi/" className="flex items-center gap-2.5 shrink-0">
               <PublikumLockup monogramSize={24} />
               <span className="border-l border-[#E4E4E7] dark:border-[#27272A] pl-2.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#E11D2E]">
                 REDAKSI
@@ -75,9 +133,9 @@ export function CmsShell({ profile, isDemoMode, children }: CmsShellProps) {
               {navItems.map((item) => {
                 const Icon = item.icon;
                 const active =
-                  item.href === "/redaksi"
-                    ? pathname === "/redaksi"
-                    : pathname.startsWith(item.href);
+                  item.href === "/redaksi/"
+                    ? pathname === "/redaksi" || pathname === "/redaksi/"
+                    : pathname.startsWith(item.href.replace(/\/$/, ""));
                 return (
                   <Link
                     key={item.href}
@@ -96,7 +154,6 @@ export function CmsShell({ profile, isDemoMode, children }: CmsShellProps) {
             </nav>
           </div>
 
-          {/* Right: Mode Indicator, Role Switcher (Demo), User Info, Logout */}
           <div className="flex items-center gap-2.5 sm:gap-3">
             {isDemoMode ? (
               <div className="hidden sm:flex items-center gap-2 border border-[#E4E4E7] dark:border-[#27272A] bg-[#F4F4F0] dark:bg-[#141418] px-2.5 py-1">
@@ -106,8 +163,7 @@ export function CmsShell({ profile, isDemoMode, children }: CmsShellProps) {
                 </span>
                 <select
                   aria-label="Ubah peran demo redaksi"
-                  disabled={switchingRole}
-                  value={profile.role}
+                  value={activeRole}
                   onChange={(e) =>
                     handleDemoRoleSwitch(e.target.value as UserRole)
                   }
@@ -158,7 +214,7 @@ export function CmsShell({ profile, isDemoMode, children }: CmsShellProps) {
                   {profile.full_name}
                 </p>
                 <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.06em] text-[#E11D2E]">
-                  {getRoleLabel(profile.role)}
+                  {getRoleLabel(activeRole)}
                 </p>
               </div>
             </div>
@@ -175,14 +231,13 @@ export function CmsShell({ profile, isDemoMode, children }: CmsShellProps) {
           </div>
         </div>
 
-        {/* Mobile CMS Nav Bar */}
         <div className="md:hidden border-t border-[#E4E4E7] dark:border-[#27272A] px-4 py-2 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
           <div className="flex items-center gap-1">
             {navItems.map((item) => {
               const active =
-                item.href === "/redaksi"
-                  ? pathname === "/redaksi"
-                  : pathname.startsWith(item.href);
+                item.href === "/redaksi/"
+                  ? pathname === "/redaksi" || pathname === "/redaksi/"
+                  : pathname.startsWith(item.href.replace(/\/$/, ""));
               return (
                 <Link
                   key={item.href}
@@ -198,24 +253,6 @@ export function CmsShell({ profile, isDemoMode, children }: CmsShellProps) {
               );
             })}
           </div>
-          {isDemoMode && (
-            <select
-              aria-label="Peran demo"
-              value={profile.role}
-              onChange={(e) => handleDemoRoleSwitch(e.target.value as UserRole)}
-              className="border border-[#E4E4E7] dark:border-[#27272A] bg-transparent px-2 py-1 font-mono text-[10px] uppercase"
-            >
-              <option value="pemred" className="text-[#0B0B0D]">
-                Pemred
-              </option>
-              <option value="editor" className="text-[#0B0B0D]">
-                Editor
-              </option>
-              <option value="wartawan" className="text-[#0B0B0D]">
-                Wartawan
-              </option>
-            </select>
-          )}
         </div>
       </header>
 

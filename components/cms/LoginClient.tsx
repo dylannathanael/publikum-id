@@ -88,18 +88,8 @@ export function LoginClient({ supabaseReady }: LoginClientProps) {
     setError(null);
     setLoading(true);
     try {
-      const res = await fetch("/api/cms/session", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ role }),
-      });
-      if (!res.ok) {
-        setError("Gagal mengaktifkan sesi demo redaksi.");
-        setLoading(false);
-        return;
-      }
-      router.push(redirectTarget);
-      router.refresh();
+      window.localStorage.setItem("publikum_redaksi_session", role);
+      router.replace(redirectTarget || "/redaksi/");
     } catch {
       setError("Terjadi kesalahan saat masuk mode demo.");
       setLoading(false);
