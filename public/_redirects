@@ -3,6 +3,5 @@
 
 /admin                /redaksi/              301
 /cms                  /redaksi/              301
-/tentang              /profil/               301
 /pedoman              /pedoman-media-siber/  301
 /news/*               /berita/:splat         301

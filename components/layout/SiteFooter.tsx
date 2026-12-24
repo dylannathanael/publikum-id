@@ -76,10 +76,18 @@ export function SiteFooter() {
             <ul className="mt-4 space-y-2.5 text-sm font-medium">
               <li>
                 <Link
+                  href="/tentang"
+                  className="hover:text-[#E11D2E] transition-colors"
+                >
+                  Tentang Kami
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/profil"
                   className="hover:text-[#E11D2E] transition-colors"
                 >
-                  Profil &amp; Susunan Redaksi
+                  Susunan Redaksi
                 </Link>
               </li>
               <li>
@@ -92,27 +100,35 @@ export function SiteFooter() {
               </li>
               <li>
                 <Link
-                  href="/profil#kerjasama"
+                  href="/kebijakan-koreksi"
                   className="hover:text-[#E11D2E] transition-colors"
                 >
-                  Info Iklan &amp; Media Kit
+                  Kebijakan Koreksi
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/rubrik/opini"
+                  href="/hak-jawab"
                   className="hover:text-[#E11D2E] transition-colors"
                 >
-                  Kontribusi Opini
+                  Hak Jawab
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/redaksi"
+                  href="/kontak"
                   className="hover:text-[#E11D2E] transition-colors"
                 >
-                  Portal Redaksi (CMS)
+                  Kontak &amp; Iklan
                 </Link>
+              </li>
+              <li>
+                <a
+                  href="/feed.xml"
+                  className="hover:text-[#E11D2E] transition-colors"
+                >
+                  RSS Feed
+                </a>
               </li>
             </ul>
           </div>

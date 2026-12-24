@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Pedoman Media Siber",
   description:
     "Pedoman Pemberitaan Media Siber PUBLIKUM (publikum.id) sesuai standar Dewan Pers dan Kode Etik Jurnalistik Indonesia.",
+  alternates: { canonical: "/pedoman-media-siber/" },
 };
 
 const SECTIONS = [

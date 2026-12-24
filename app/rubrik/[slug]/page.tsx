@@ -24,6 +24,7 @@ export async function generateMetadata({
   return {
     title: `${rubric.name} — Arsip Liputan`,
     description: rubric.description,
+    alternates: { canonical: `/rubrik/${rubric.slug}/` },
   };
 }
 

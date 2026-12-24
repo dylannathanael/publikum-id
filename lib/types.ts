@@ -32,6 +32,24 @@ export interface TimelineEvent {
   description: string;
 }
 
+export interface ArticleSource {
+  label: string;
+  url: string;
+}
+
+export interface ArticleSummary {
+  id: string;
+  slug: string;
+  title: string;
+  deck: string;
+  rubric: RubricName;
+  tags: string[];
+  author_name: string;
+  published_at: string | null;
+  is_breaking: boolean;
+  is_featured: boolean;
+}
+
 export interface Article {
   id: string;
   slug: string;
@@ -46,6 +64,7 @@ export interface Article {
   cover_image_credit: string;
   summary_points: string[];
   timeline_events: TimelineEvent[];
+  sources?: ArticleSource[];
   content_markdown: string;
   tags: string[];
   author_id: string;

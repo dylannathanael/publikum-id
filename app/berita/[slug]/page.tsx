@@ -12,6 +12,7 @@ import {
 import { KronikTimeline } from "@/components/article/KronikTimeline";
 import { MarkdownRenderer } from "@/components/article/MarkdownRenderer";
 import { EditorialAdSlot } from "@/components/ads/EditorialAdSlot";
+import { EditorialImage } from "@/components/media/EditorialImage";
 import {
   getPublishedArticleBySlug,
   getPublishedArticles,
@@ -42,11 +43,22 @@ export async function generateMetadata({
     return { title: "Artikel Tidak Ditemukan" };
   }
 
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://publikum.id").replace(/\/$/, "");
+  const absImg = article.cover_image_url
+    ? article.cover_image_url.startsWith("http")
+      ? article.cover_image_url
+      : `${siteUrl}${article.cover_image_url}`
+    : `${siteUrl}/images/og-default.jpg`;
+
   return {
     title: article.title,
     description: article.deck,
+    alternates: {
+      canonical: `/berita/${article.slug}/`,
+    },
     openGraph: {
       type: "article",
+      url: `${siteUrl}/berita/${article.slug}/`,
       title: article.title,
       description: article.deck,
       publishedTime: article.published_at ?? article.created_at,
@@ -54,15 +66,18 @@ export async function generateMetadata({
       authors: [article.author.full_name],
       section: article.rubric,
       tags: article.tags,
-      images: article.cover_image_url
-        ? [{ url: article.cover_image_url, alt: article.cover_image_caption || article.title }]
-        : undefined,
+      images: [
+        {
+          url: absImg,
+          alt: article.cover_image_caption || article.title,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title: article.title,
       description: article.deck,
-      images: article.cover_image_url ? [article.cover_image_url] : undefined,
+      images: [absImg],
     },
   };
 }
@@ -87,32 +102,72 @@ export default async function ArticlePage({ params }: PageProps) {
 
   const readingMinutes = estimateReadingTime(article.content_markdown);
   const isMono = isMonochromeRubric(article.rubric);
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://publikum.id";
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://publikum.id").replace(/\/$/, "");
+  const absImg = article.cover_image_url
+    ? article.cover_image_url.startsWith("http")
+      ? article.cover_image_url
+      : `${siteUrl}${article.cover_image_url}`
+    : `${siteUrl}/images/og-default.jpg`;
 
-  // JSON-LD NewsArticle Schema
+  // JSON-LD NewsArticle + BreadcrumbList Schema
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "NewsArticle",
-    headline: article.title,
-    description: article.deck,
-    image: article.cover_image_url ? [article.cover_image_url] : [],
-    datePublished: article.published_at ?? article.created_at,
-    dateModified: article.updated_at,
-    articleSection: article.rubric,
-    keywords: article.tags.join(", "),
-    author: {
-      "@type": "Person",
-      name: article.author.full_name,
-    },
-    publisher: {
-      "@type": "Organization",
-      name: "PUBLIKUM",
-      url: siteUrl,
-    },
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": `${siteUrl}/berita/${article.slug}`,
-    },
+    "@graph": [
+      {
+        "@type": "NewsArticle",
+        headline: article.title,
+        description: article.deck,
+        image: [absImg],
+        datePublished: article.published_at ?? article.created_at,
+        dateModified: article.updated_at || article.published_at || article.created_at,
+        articleSection: article.rubric,
+        keywords: article.tags.join(", "),
+        inLanguage: "id-ID",
+        author: {
+          "@type": "Organization",
+          name: article.author.full_name,
+          url: `${siteUrl}/profil/`,
+        },
+        publisher: {
+          "@type": "NewsMediaOrganization",
+          name: "PUBLIKUM",
+          url: siteUrl,
+          logo: {
+            "@type": "ImageObject",
+            url: `${siteUrl}/icon-512.png`,
+            width: 512,
+            height: 512,
+          },
+        },
+        mainEntityOfPage: {
+          "@type": "WebPage",
+          "@id": `${siteUrl}/berita/${article.slug}/`,
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Beranda",
+            item: `${siteUrl}/`,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: article.rubric,
+            item: `${siteUrl}/rubrik/${getRubricSlug(article.rubric)}/`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: article.title,
+            item: `${siteUrl}/berita/${article.slug}/`,
+          },
+        ],
+      },
+    ],
   };
 
   return (
@@ -203,9 +258,17 @@ export default async function ArticlePage({ params }: PageProps) {
                     • {getRoleLabel(article.author.role)}
                   </span>
                 </p>
-                <time className="mt-1 block font-mono text-xs text-[#52525B] dark:text-[#A1A1AA]">
-                  Terbit {formatArticleDate(article.published_at)}
-                </time>
+                <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 font-mono text-xs text-[#52525B] dark:text-[#A1A1AA]">
+                  <time dateTime={article.published_at ?? article.created_at}>
+                    Terbit {formatArticleDate(article.published_at)}
+                  </time>
+                  {article.updated_at &&
+                    article.updated_at !== article.published_at && (
+                      <time dateTime={article.updated_at} className="text-[#E11D2E]">
+                        • Diperbarui {formatArticleDate(article.updated_at)}
+                      </time>
+                    )}
+                </div>
               </div>
             </div>
 
@@ -217,9 +280,10 @@ export default async function ArticlePage({ params }: PageProps) {
         {article.cover_image_url && (
           <figure className="mx-auto max-w-[1100px] px-4 sm:px-6 mt-8">
             <div className="overflow-hidden border border-[#E4E4E7] dark:border-[#27272A] bg-[#F4F4F0] dark:bg-[#141418] aspect-[16/9]">
-              <img
+              <EditorialImage
                 src={article.cover_image_url}
                 alt={article.cover_image_caption || article.title}
+                priority
                 className={`h-full w-full object-cover ${
                   isMono ? "editorial-photo-bw" : "editorial-photo"
                 }`}
@@ -254,6 +318,33 @@ export default async function ArticlePage({ params }: PageProps) {
 
           {/* Calm In-Article Partner Space */}
           <EditorialAdSlot variant="in-article" slotId="ARTICLE-BODY-01" />
+
+          {/* Primary Sources & References */}
+          {article.sources && article.sources.length > 0 && (
+            <section
+              aria-label="Sumber Primer"
+              className="mt-10 border border-[#E4E4E7] dark:border-[#27272A] bg-[#F4F4F0]/60 dark:bg-[#111114] p-5"
+            >
+              <h2 className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#E11D2E] mb-3">
+                Sumber &amp; Referensi
+              </h2>
+              <ul className="space-y-2 text-sm">
+                {article.sources.map((src) => (
+                  <li key={src.url} className="flex items-start gap-2">
+                    <span className="text-[#E11D2E] font-bold">•</span>
+                    <a
+                      href={src.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#0B0B0D] dark:text-[#F8F8F6] underline decoration-[#E4E4E7] dark:decoration-[#27272A] hover:decoration-[#E11D2E] underline-offset-4 transition-colors"
+                    >
+                      {src.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           {/* Tags */}
           {article.tags.length > 0 && (

@@ -55,30 +55,54 @@ export const MOCK_ARTICLES: Article[] = [
       "/images/nataru-jakarta.jpg",
     cover_image_caption:
       "Arus penumpang dan warga yang memadati simpul transportasi publik menjelang puncak libur Natal 2026 dan Tahun Baru 2027.",
-    cover_image_credit: "Redaksi PUBLIKUM",
+    cover_image_credit: "Ilustrasi — Unsplash",
     summary_points: [
       "Pemerintah memproyeksikan 127,78 juta pergerakan masyarakat selama periode libur Natal 2026 dan Tahun Baru 2027.",
       "Presiden memimpin rapat khusus guna memastikan pasokan BBM, elpiji 3 kg, dan pangan pokok aman di seluruh jalur mudik.",
       "KAI dan KCIC menambah kapasitas angkutan, termasuk 659.898 kursi kereta cepat Whoosh untuk mengurai kepadatan tol.",
     ],
     timeline_events: [],
+    sources: [
+      {
+        label: "Kementerian Perhubungan RI — Posko Terpadu Angkutan Nataru",
+        url: "https://dephub.go.id",
+      },
+      {
+        label: "BMKG — Peringatan Dini Cuaca Periode Akhir Tahun",
+        url: "https://www.bmkg.go.id",
+      },
+    ],
     content_markdown: `Gelombang mobilitas akhir tahun resmi dimulai. Kementerian Perhubungan memproyeksikan pergerakan masyarakat pada periode libur Natal 2026 dan Tahun Baru 2027 mencapai **127,78 juta orang**—menjadikannya salah satu puncak perjalanan domestik terbesar dalam lima tahun terakhir.
 
-Mengantisipasi kepadatan di simpul transportasi utama, pemerintah telah mengaktifkan Posko Pusat Angkutan Nataru yang terhubung langsung dengan pengelola jalan tol, pelabuhan penyeberangan, bandara, hingga stasiun kereta api di Jawa dan Sumatra.
+Mengantisipasi kepadatan di simpul transportasi utama, pemerintah telah mengaktifkan Posko Pusat Angkutan Nataru yang terhubung langsung dengan pengelola jalan tol, pelabuhan penyeberangan, bandara, hingga stasiun kereta api di Jawa dan Sumatra. Koordinasi lintas instansi ini beroperasi 24 jam untuk memantau kepadatan secara real time sekaligus mempercepat penanganan gangguan di lapangan.
 
 ## Pasokan BBM dan Elpiji Jadi Prioritas
 
 Di luar rekayasa lalu lintas, pemerintah memberi perhatian khusus pada ketersediaan energi harian warga. Rapat koordinasi lintas kementerian di Jakarta pekan ini menegaskan tidak boleh ada kelangkaan BBM maupun elpiji di kawasan wisata dan jalur lintas provinsi.
 
+Pertamina bersama instansi terkait menyiagakan satuan tugas khusus di jalur tol Trans Jawa, Trans Sumatra, serta koridor wisata utama seperti Bali, Yogyakarta, dan Bandung. Tambahan pasokan disiapkan untuk mengantisipasi lonjakan konsumsi kendaraan pribadi maupun kebutuhan dapur rumah tangga dan pelaku usaha kecil di daerah tujuan.
+
 > Lonjakan perjalanan akhir tahun bukan hanya soal kelancaran jalan tol, melainkan memastikan warga di daerah tujuan tidak menghadapi lonjakan harga pangan dan antrean energi.
 
 ## Lonjakan Penumpang Kereta dan Penyeberangan
 
-Operator transportasi mencatat kenaikan okupansi signifikan sejak awal pekan:
+Operator transportasi mencatat kenaikan okupansi signifikan sejak awal pekan. Sebagian pelancong memilih berangkat lebih awal untuk menghindari puncak arus kendaraan di ruas tol utama:
 
 - **Kereta Api:** Daerah operasi di jalur utara dan selatan Jawa mencatat kenaikan pelanggan hingga 10,8 persen pada hari-hari awal libur Natal.
 - **Kereta Cepat Whoosh:** KCIC menyiapkan 659.898 kursi sepanjang masa angkutan Nataru untuk menampung wisatawan koridor Jakarta–Bandung.
-- **Angkutan Laut:** Pelabuhan penyeberangan di lintasan Merak–Bakauheni, Ketapang–Gilimanuk, hingga Kalimantan menyiagakan armada tambahan guna mengantisipasi antrean cuaca.`,
+- **Angkutan Laut:** Pelabuhan penyeberangan di lintasan Merak–Bakauheni, Ketapang–Gilimanuk, hingga Kalimantan menyiagakan armada tambahan guna mengantisipasi antrean cuaca.
+
+## Antisipasi Cuaca Ekstrem di Jalur Wisata
+
+Badan Meteorologi, Klimatologi, dan Geofisika (BMKG) mengingatkan adanya potensi hujan dengan intensitas sedang hingga lebat di sejumlah wilayah Jawa, Bali, dan sebagian Sumatra selama periode pergantian tahun. Pengemudi dan operator transportasi diminta memperhatikan pembaruan prakiraan cuaca sebelum memulai perjalanan jarak jauh.
+
+Di tingkat daerah, dinas perhubungan bersama kepolisian menerapkan skema pembatasan operasional angkutan barang sumbu tiga pada ruas tol tertentu dan menyiapkan rekayasa lalu lintas *contraflow* secara situasional. Skema ini akan diaktifkan hanya ketika rasio volume terhadap kapasitas jalan melampaui ambang aman.
+
+## Dampak pada Ekonomi Daerah
+
+Tingginya arus wisatawan diharapkan memberi dorongan signifikan bagi sektor perhotelan, kuliner, dan UMKM lokal di kota-kota tujuan. Meski demikian, pelaku usaha juga diimbau menjaga kewajaran tarif layanan agar momentum liburan tetap ramah bagi daya beli masyarakat.
+
+Masyarakat yang merencanakan perjalanan diminta memesan tiket melalui kanal resmi, memastikan kecukupan saldo kartu uang elektronik sebelum memasuki gerbang tol, serta memanfaatkan titik *rest area* secara bergantian agar arus lalu lintas tetap mengalir lancar.`,
     tags: ["Nataru 2026", "Transportasi", "BBM", "Kebijakan Publik"],
     author_id: redaksi.id,
     editor_id: redaksi.id,
@@ -86,7 +110,7 @@ Operator transportasi mencatat kenaikan okupansi signifikan sejak awal pekan:
     editor: redaksi,
     published_at: "2026-12-23T01:45:00Z",
     created_at: "2026-12-22T18:00:00Z",
-    updated_at: "2026-12-23T01:45:00Z",
+    updated_at: "2026-12-23T04:15:00Z",
   },
 
   // 2. KRONIK #1 (Full Timeline) — Human Workers / Commuters Photo
@@ -104,7 +128,7 @@ Operator transportasi mencatat kenaikan okupansi signifikan sejak awal pekan:
       "/images/ump-pekerja.jpg",
     cover_image_caption:
       "Pekerja profesional muda berdiskusi di ruang kerja. Penetapan UMP 2027 menjadi sorotan utama pekerja dan pelaku usaha menjelang pergantian tahun.",
-    cover_image_credit: "Dokumentasi Redaksi",
+    cover_image_credit: "Ilustrasi — Unsplash",
     summary_points: [
       "Seluruh 38 provinsi telah merampungkan pengumuman UMP 2027 dengan variasi kenaikan yang mencolok antarwilayah.",
       "DKI Jakarta menetapkan kenaikan sekitar 7 persen, sementara beberapa daerah menghadapi penyesuaian terbatas akibat perlambatan ekonomi lokal.",
@@ -172,7 +196,7 @@ Meski UMP mulai berlaku efektif 1 Januari 2027, para perencana keuangan menginga
       "/images/pasar-umkm.jpg",
     cover_image_caption:
       "Transaksi harian di gerai ritel dan UMKM lokal. Sektor makanan-minuman serta akomodasi menjadi penyerap terbesar belanja libur akhir tahun.",
-    cover_image_credit: "Redaksi PUBLIKUM",
+    cover_image_credit: "Ilustrasi — Unsplash",
     summary_points: [
       "Kadin memproyeksikan perputaran uang selama libur Nataru 2026/2027 menembus Rp126,5–Rp127 triliun secara nasional.",
       "Sektor transportasi, perhotelan, kuliner, dan ritel kebutuhan harian menjadi pendorong utama konsumsi kuartal IV-2026.",
@@ -217,7 +241,7 @@ Di balik angka triliunan rupiah yang menggembirakan, ekonom INDEF dan pelaku rit
       "/images/ai-digital.jpg",
     cover_image_caption:
       "Pekerja muda sektor digital berkolaborasi menggunakan perangkat berbasis AI di ruang kerja bersama.",
-    cover_image_credit: "Redaksi PUBLIKUM",
+    cover_image_credit: "Ilustrasi — Unsplash",
     summary_points: [
       "Tingkat adopsi kecerdasan buatan (AI) di Indonesia dilaporkan mencapai 92 persen, salah satu yang tertinggi di kawasan.",
       "Ekonomi digital Indonesia diproyeksikan melampaui US$100 miliar pada 2026 dengan AI sebagai pendorong produktivitas utama.",
@@ -262,7 +286,7 @@ Pemerintah bersama ekosistem industri mulai memfokuskan pelatihan pada tiga komp
       "/images/opini-urban.jpg",
     cover_image_caption:
       "Pekerja urban di kawasan bisnis perkotaan. Biaya komuter dan tempat tinggal masih menyedot porsi terbesar gaji bulanan.",
-    cover_image_credit: "Dokumentasi Redaksi",
+    cover_image_credit: "Ilustrasi — Unsplash",
     summary_points: [
       "Kenaikan upah minimum tahunan sering langsung tergerus inflasi biaya sewa kos, transportasi harian, dan pangan siap saji.",
       "Pekerja muda di wilayah aglomerasi menghabiskan rata-rata 25–30 persen pendapatan hanya untuk mobilitas dan hunian.",
@@ -303,7 +327,7 @@ Sudah saatnya diskusi kesejahteraan pekerja bergeser dari sekadar debat persenta
       "/images/bulog-sawah.jpg",
     cover_image_caption:
       "Aktivitas pertanian dan pengolahan hasil panen. Penyerapan gabah domestik mencetak rekor baru sepanjang 2026.",
-    cover_image_credit: "Dokumentasi Redaksi",
+    cover_image_credit: "Ilustrasi — Unsplash",
     summary_points: [
       "Perum Bulog mencatat sejarah baru dengan menyerap 4,46 juta ton beras dari petani domestik sepanjang 2026.",
       "Cadangan beras pemerintah yang kuat membantu meredam lonjakan harga beras meski permintaan meningkat jelang Natal.",
@@ -365,7 +389,7 @@ Kuatnya cadangan beras pemerintah memberi ruang manuver yang lebih lega bagi sta
       "/images/umkm-kopi.jpg",
     cover_image_caption:
       "Pelaku usaha kedai kopi dan UMKM melayani pelanggan. Efisiensi biaya operasional dan dana cadangan menjadi fokus memasuki 2027.",
-    cover_image_credit: "Redaksi PUBLIKUM",
+    cover_image_credit: "Ilustrasi — Unsplash",
     summary_points: [
       "Pergerakan harga emas Antam di pekan ketiga Desember 2026 kembali menarik minat investor ritel sebagai instrumen lindung nilai.",
       "Harga sejumlah bahan pangan pokok mengalami kenaikan musiman menjelang Natal dan Tahun Baru.",
@@ -405,7 +429,7 @@ Ketidakpastian ekonomi global dan fluktuasi nilai tukar membuat banyak investor 
       "/images/cuaca-hujan.jpg",
     cover_image_caption:
       "Warga melintasi jalan kota di bawah guyuran hujan lebat. BMKG mengeluarkan status waspada cuaca ekstrem hingga akhir Desember 2026.",
-    cover_image_credit: "Redaksi PUBLIKUM",
+    cover_image_credit: "Ilustrasi — Unsplash",
     summary_points: [
       "BMKG memperingatkan potensi hujan lebat disertai angin kencang di Yogyakarta, Jawa Tengah, dan sebagian besar Pulau Jawa pada 21–24 Desember 2026.",
       "Potensi banjir rob turut membayangi wilayah pesisir Medan dan pantai utara hingga 28 Desember 2026.",
@@ -444,7 +468,7 @@ Pemerintah daerah bersama relawan kebencanaan telah menyiagakan pompa air, posko
       "/images/kereta-whoosh.jpg",
     cover_image_caption:
       "Pelancong muda menyiapkan perjalanan liburan akhir tahun menggunakan moda transportasi publik modern.",
-    cover_image_credit: "Redaksi PUBLIKUM",
+    cover_image_credit: "Ilustrasi — Unsplash",
     summary_points: [
       "Fasilitas hotel transit berdurasi 4 jam di dalam Stasiun Gambir ramai diperbincangkan warganet karena dinilai praktis bagi penumpang kereta malam.",
       "KCIC menyediakan 659.898 kursi kereta cepat Whoosh selama libur Nataru untuk melayani tren liburan singkat (short getaway).",
@@ -481,7 +505,7 @@ Di saat yang sama, permintaan tiket kereta cepat Whoosh maupun KRL lintas Solo�
       "/images/opini-baca.jpg",
     cover_image_caption:
       "Pembaca muda menyimak informasi melalui layar digital di ruang yang tenang tanpa gangguan iklan pop-up.",
-    cover_image_credit: "Redaksi PUBLIKUM",
+    cover_image_credit: "Ilustrasi — Unsplash",
     summary_points: [
       "Banjir konten singkat berbasis amarah memicu fenomena penghindaran berita (news avoidance) di kalangan Gen Z dan Milenial.",
       "Pembaca muda bukan anti membaca panjang; mereka menolak halaman berita yang penuh jebakan klik dan iklan berlapis.",
@@ -522,7 +546,7 @@ Ketika sebuah media menghargai kecerdasan serta waktu pembaca—memberikan inti 
       "/images/ekspor-umkm.jpg",
     cover_image_caption:
       "Pelaku usaha lokal menyiapkan produk ekspor berkualitas standar internasional.",
-    cover_image_credit: "Redaksi PUBLIKUM",
+    cover_image_credit: "Ilustrasi — Unsplash",
     summary_points: [
       "Pemerintah menilai proses ratifikasi IEU-CEPA berjalan lebih cepat dibanding mitra kawasan lain.",
       "Sektor kopi spesialti, tekstil berkelanjutan, dan furnitur menjadi kandidat penerima manfaat tercepat.",

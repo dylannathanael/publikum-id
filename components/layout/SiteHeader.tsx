@@ -2,17 +2,22 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { Menu, Moon, Search, Sun, X } from "lucide-react";
 import { PublikumLockup, PublikumMonogram } from "@/components/brand/PublikumLogo";
 import { useTheme } from "@/components/providers/ThemeProvider";
-import { SearchModal } from "./SearchModal";
-import { Article, RUBRICS } from "@/lib/types";
+import { ArticleSummary, RUBRICS } from "@/lib/types";
 import { formatIndonesianFullDate } from "@/lib/utils";
 
+const SearchModal = dynamic(
+  () => import("./SearchModal").then((m) => m.SearchModal),
+  { ssr: false }
+);
+
 interface SiteHeaderProps {
-  articles: Article[];
-  breakingArticle?: Article | null;
+  articles: ArticleSummary[];
+  breakingArticle?: ArticleSummary | null;
 }
 
 export function SiteHeader({ articles, breakingArticle }: SiteHeaderProps) {
@@ -48,234 +53,205 @@ export function SiteHeader({ articles, breakingArticle }: SiteHeaderProps) {
     <>
       {/* Slim Top Utility Bar */}
       <div className="border-b border-[#E4E4E7] dark:border-[#27272A] bg-[#F4F4F0] dark:bg-[#0B0B0D] text-[#0B0B0D] dark:text-[#F8F8F6]">
-        <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 h-9 text-[11px] font-medium">
-          {/* Date + Single Clean Breaking Flash */}
-          <div className="flex min-w-0 items-center gap-3">
-            <time className="hidden md:inline-block shrink-0 font-mono uppercase tracking-[0.04em] text-[#52525B] dark:text-[#A1A1AA]">
+        <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-4 text-[11px] font-medium">
+          <div className="flex items-center gap-3 min-w-0">
+            <span className="hidden sm:inline-block text-[#52525B] dark:text-[#A1A1AA] whitespace-nowrap">
               {todayDate}
-            </time>
-            <span className="hidden md:inline-block h-3 w-px bg-[#E4E4E7] dark:bg-[#27272A]" />
-
-            {flashItem && (
-              <Link
-                href={`/berita/${flashItem.slug}`}
-                className="group flex min-w-0 items-center gap-2 hover:text-[#E11D2E] transition-colors"
-              >
-                <span className="inline-flex shrink-0 items-center gap-1.5 font-display text-[10px] font-extrabold uppercase tracking-[0.1em] text-[#E11D2E]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#E11D2E] live-dot-pulse" />
-                  BREAKING
-                </span>
-                <span className="truncate font-sans text-[11.5px] text-[#0B0B0D] dark:text-[#E4E4E7] group-hover:text-[#E11D2E] transition-colors">
+            </span>
+            <span className="hidden sm:inline-block text-[#E4E4E7] dark:text-[#27272A]">
+              |
+            </span>
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="inline-flex items-center gap-1.5 text-[#E11D2E] font-bold uppercase tracking-[0.1em] shrink-0">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#E11D2E] live-dot-pulse" />
+                Terkini
+              </span>
+              {flashItem ? (
+                <Link
+                  href={`/berita/${flashItem.slug}`}
+                  className="truncate hover:text-[#E11D2E] transition-colors font-medium text-[#0B0B0D] dark:text-[#F8F8F6]"
+                >
                   {flashItem.title}
+                </Link>
+              ) : (
+                <span className="truncate text-[#52525B] dark:text-[#A1A1AA]">
+                  Berita Terverifikasi &amp; Konteks Tajam
                 </span>
-              </Link>
-            )}
+              )}
+            </div>
           </div>
 
-          {/* Right Utility Controls */}
-          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-            <button
-              type="button"
-              onClick={() => setSearchOpen(true)}
-              className="hidden sm:inline-flex items-center gap-1.5 text-[#52525B] dark:text-[#A1A1AA] hover:text-[#0B0B0D] dark:hover:text-white transition-colors"
-              aria-label="Cari artikel"
+          <div className="hidden md:flex items-center gap-4 shrink-0 text-[11px]">
+            <Link
+              href="/tentang"
+              className="text-[#52525B] dark:text-[#A1A1AA] hover:text-[#0B0B0D] dark:hover:text-white transition-colors"
             >
-              <Search className="h-3.5 w-3.5" />
-              <span className="hidden lg:inline">Cari</span>
-              <kbd className="border border-[#E4E4E7] dark:border-[#27272A] bg-white dark:bg-[#141418] px-1 py-0.5 font-mono text-[9px] leading-none">
-                ⌘K
-              </kbd>
-            </button>
-
-            <span className="hidden sm:inline-block h-3 w-px bg-[#E4E4E7] dark:bg-[#27272A]" />
-
+              Tentang
+            </Link>
             <button
               type="button"
               onClick={toggleTheme}
-              aria-label="Ubah tema terang atau gelap"
-              className="inline-flex items-center gap-1.5 text-[#52525B] dark:text-[#A1A1AA] hover:text-[#0B0B0D] dark:hover:text-white transition-colors"
+              className="inline-flex items-center gap-1.5 text-[#52525B] dark:text-[#A1A1AA] hover:text-[#0B0B0D] dark:hover:text-white transition-colors cursor-pointer"
+              aria-label="Ubah tema"
             >
               {theme === "dark" ? (
                 <>
-                  <Sun className="h-3.5 w-3.5 text-[#E11D2E]" />
-                  <span className="hidden md:inline">Mode Terang</span>
+                  <Sun className="w-3.5 h-3.5 text-[#E11D2E]" />
+                  <span>Mode Terang</span>
                 </>
               ) : (
                 <>
-                  <Moon className="h-3.5 w-3.5" />
-                  <span className="hidden md:inline">Mode Gelap</span>
+                  <Moon className="w-3.5 h-3.5" />
+                  <span>Mode Gelap</span>
                 </>
               )}
             </button>
-
-            <span className="h-3 w-px bg-[#E4E4E7] dark:bg-[#27272A]" />
-
-            <Link
-              href="/redaksi"
-              className="uppercase tracking-[0.08em] font-semibold text-[#52525B] dark:text-[#A1A1AA] hover:text-[#E11D2E] transition-colors"
-            >
-              Redaksi
-            </Link>
           </div>
         </div>
       </div>
 
-      {/* Main Sticky Editorial Navbar */}
-      <header className="sticky top-0 z-40 border-b border-[#E4E4E7] dark:border-[#27272A] bg-white/95 dark:bg-[#0B0B0D]/95 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 h-16">
-          {/* Brand Lockup (desktop) / Standalone P monogram when scrolled on compact mobile */}
+      {/* Main Sticky Header */}
+      <header
+        className={`sticky top-0 z-40 border-b border-[#E4E4E7] dark:border-[#27272A] bg-white/95 dark:bg-[#0B0B0D]/95 backdrop-blur-sm transition-colors ${
+          scrolled ? "border-[#0B0B0D]/20 dark:border-[#27272A]" : ""
+        }`}
+      >
+        <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+          {/* Brand Lockup */}
           <Link
             href="/"
-            className="flex items-center shrink-0 focus:outline-none"
-            aria-label="Beranda PUBLIKUM"
+            aria-label="PUBLIKUM Beranda"
+            className="flex items-center shrink-0 group"
           >
-            <span className="hidden sm:inline-flex">
-              <PublikumLockup monogramSize={28} />
+            <span className="sm:hidden">
+              <PublikumMonogram size={28} />
             </span>
-            <span className="inline-flex sm:hidden items-center gap-2">
-              {scrolled ? (
-                <PublikumMonogram size={28} />
-              ) : (
-                <PublikumLockup monogramSize={26} />
-              )}
+            <span className="hidden sm:inline-flex">
+              <PublikumLockup monogramSize={26} />
             </span>
           </Link>
 
-          {/* Centered 5 Locked Rubrics */}
+          {/* Desktop 5 Locked Rubrics */}
           <nav
             aria-label="Rubrik Utama"
-            className="hidden lg:flex items-center justify-center gap-1"
+            className="hidden lg:flex items-center gap-7"
           >
             {RUBRICS.map((rubric) => {
               const href = `/rubrik/${rubric.slug}`;
-              const isActive = pathname === href;
+              const active = pathname === href;
               return (
                 <Link
                   key={rubric.slug}
                   href={href}
-                  className={`relative px-4 py-2 font-display text-[13px] font-bold uppercase tracking-[0.06em] transition-colors ${
-                    isActive
+                  className={`relative py-2 text-[12px] font-bold uppercase tracking-[0.09em] transition-colors ${
+                    active
                       ? "text-[#E11D2E]"
                       : "text-[#0B0B0D] dark:text-[#F8F8F6] hover:text-[#E11D2E]"
                   }`}
                 >
                   {rubric.label}
-                  {isActive && (
-                    <span className="absolute bottom-0 left-4 right-4 h-[2px] bg-[#E11D2E]" />
+                  {active && (
+                    <span className="absolute left-0 right-0 -bottom-[17px] h-[2px] bg-[#E11D2E]" />
                   )}
                 </Link>
               );
             })}
           </nav>
 
-          {/* Right Actions */}
-          <div className="flex items-center gap-2">
+          {/* Right Action Controls */}
+          <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              aria-label="Buka pencarian"
-              className="inline-flex lg:hidden items-center justify-center h-9 w-9 border border-[#E4E4E7] dark:border-[#27272A] text-[#0B0B0D] dark:text-white"
+              aria-label="Cari berita"
+              className="inline-flex items-center gap-2 px-3 py-2 border border-[#E4E4E7] dark:border-[#27272A] hover:border-[#0B0B0D] dark:hover:border-white text-[12px] font-semibold transition-colors cursor-pointer"
             >
-              <Search className="h-4 w-4" />
+              <Search className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Cari</span>
+              <kbd className="hidden md:inline-block ml-1 px-1.5 py-0.5 text-[10px] font-mono text-[#52525B] dark:text-[#A1A1AA] bg-[#F4F4F0] dark:bg-[#141418] border border-[#E4E4E7] dark:border-[#27272A]">
+                ⌘K
+              </kbd>
             </button>
-
-            <Link
-              href="/rubrik/kronik"
-              className="hidden lg:inline-flex items-center gap-2 border border-[#0B0B0D] dark:border-[#27272A] bg-[#0B0B0D] dark:bg-[#141418] px-3.5 py-2 text-[11px] font-display font-bold uppercase tracking-[0.09em] text-white hover:bg-[#E11D2E] hover:border-[#E11D2E] transition-colors"
-            >
-              <span className="h-1.5 w-1.5 rounded-full bg-[#E11D2E] group-hover:bg-white" />
-              Arsip Kronik
-            </Link>
 
             <button
               type="button"
-              onClick={() => setMobileMenuOpen((prev) => !prev)}
-              aria-label="Menu navigasi"
-              className="inline-flex lg:hidden items-center justify-center h-9 w-9 border border-[#E4E4E7] dark:border-[#27272A] text-[#0B0B0D] dark:text-white"
+              onClick={toggleTheme}
+              aria-label={theme === "dark" ? "Aktifkan mode terang" : "Aktifkan mode gelap"}
+              className="md:hidden inline-flex items-center justify-center w-9 h-9 border border-[#E4E4E7] dark:border-[#27272A] hover:border-[#0B0B0D] dark:hover:border-white transition-colors cursor-pointer"
             >
-              {mobileMenuOpen ? (
-                <X className="h-4 w-4" />
+              {theme === "dark" ? (
+                <Sun className="w-4 h-4 text-[#E11D2E]" />
               ) : (
-                <Menu className="h-4 w-4" />
+                <Moon className="w-4 h-4" />
               )}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((v) => !v)}
+              aria-label={mobileMenuOpen ? "Tutup menu" : "Buka menu"}
+              aria-expanded={mobileMenuOpen}
+              className="lg:hidden inline-flex items-center justify-center w-9 h-9 border border-[#E4E4E7] dark:border-[#27272A] hover:border-[#0B0B0D] dark:hover:border-white transition-colors cursor-pointer"
+            >
+              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
           </div>
         </div>
 
-        {/* Mobile Quick Horizontal Rubric Strip */}
-        <div className="lg:hidden border-t border-[#E4E4E7] dark:border-[#27272A] bg-white dark:bg-[#0B0B0D]">
-          <div className="flex items-center gap-1 overflow-x-auto no-scrollbar px-4 py-2">
-            {RUBRICS.map((rubric) => {
-              const href = `/rubrik/${rubric.slug}`;
-              const isActive = pathname === href;
-              return (
-                <Link
-                  key={rubric.slug}
-                  href={href}
-                  className={`shrink-0 px-3 py-1 font-display text-[11px] font-bold uppercase tracking-[0.07em] transition-colors ${
-                    isActive
-                      ? "bg-[#E11D2E] text-white"
-                      : "text-[#0B0B0D] dark:text-[#E4E4E7] hover:text-[#E11D2E]"
-                  }`}
-                >
-                  {rubric.label}
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Mobile Full Drawer */}
+        {/* Mobile Drawer Menu (only rendered when open — no duplicate DOM) */}
         {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-[#E4E4E7] dark:border-[#27272A] bg-white dark:bg-[#0B0B0D] px-4 py-5">
-            <p className="text-[10px] font-mono uppercase tracking-[0.12em] text-[#52525B]">
-              {todayDate}
-            </p>
-            <div className="mt-4 divide-y divide-[#E4E4E7] dark:divide-[#27272A] border-y border-[#E4E4E7] dark:border-[#27272A]">
-              {RUBRICS.map((rubric) => (
-                <Link
-                  key={rubric.slug}
-                  href={`/rubrik/${rubric.slug}`}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center justify-between py-3.5"
-                >
-                  <div>
-                    <p className="font-display text-sm font-extrabold uppercase tracking-[0.05em]">
-                      {rubric.name}
-                    </p>
-                    <p className="text-xs text-[#52525B] dark:text-[#A1A1AA]">
-                      {rubric.shortDesc}
-                    </p>
-                  </div>
-                  <span className="text-xs font-mono text-[#E11D2E]">→</span>
+          <div className="lg:hidden border-t border-[#E4E4E7] dark:border-[#27272A] bg-white dark:bg-[#0B0B0D]">
+            <nav aria-label="Menu Seluler" className="px-4 py-4 space-y-1">
+              {RUBRICS.map((rubric) => {
+                const href = `/rubrik/${rubric.slug}`;
+                const active = pathname === href;
+                return (
+                  <Link
+                    key={rubric.slug}
+                    href={href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`block py-2.5 px-2 border-b border-[#E4E4E7] dark:border-[#27272A] text-[13px] font-bold uppercase tracking-[0.08em] ${
+                      active
+                        ? "text-[#E11D2E]"
+                        : "text-[#0B0B0D] dark:text-[#F8F8F6]"
+                    }`}
+                  >
+                    {rubric.label}
+                  </Link>
+                );
+              })}
+              <div className="pt-3 flex flex-wrap gap-4 px-2 text-xs text-[#52525B] dark:text-[#A1A1AA]">
+                <Link href="/tentang" onClick={() => setMobileMenuOpen(false)}>
+                  Tentang Kami
                 </Link>
-              ))}
-            </div>
-            <div className="mt-4 flex items-center justify-between gap-3">
-              <Link
-                href="/redaksi"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex-1 bg-[#0B0B0D] dark:bg-white px-4 py-2.5 text-center font-display text-xs font-bold uppercase tracking-[0.08em] text-white dark:text-[#0B0B0D]"
-              >
-                Masuk Portal Redaksi
-              </Link>
-              <button
-                type="button"
-                onClick={toggleTheme}
-                className="border border-[#E4E4E7] dark:border-[#27272A] px-3.5 py-2.5 text-xs font-semibold"
-              >
-                {theme === "dark" ? "Tema Terang" : "Tema Gelap"}
-              </button>
-            </div>
+                <Link
+                  href="/pedoman-media-siber"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  Pedoman Media Siber
+                </Link>
+                <Link
+                  href="/kebijakan-koreksi"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  Kebijakan Koreksi
+                </Link>
+                <Link href="/kontak" onClick={() => setMobileMenuOpen(false)}>
+                  Kontak
+                </Link>
+              </div>
+            </nav>
           </div>
         )}
       </header>
 
-      <SearchModal
-        open={searchOpen}
-        onClose={() => setSearchOpen(false)}
-        articles={articles}
-      />
+      {searchOpen && (
+        <SearchModal
+          open={searchOpen}
+          onClose={() => setSearchOpen(false)}
+          articles={articles}
+        />
+      )}
     </>
   );
 }

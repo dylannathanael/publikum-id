@@ -3,13 +3,13 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Search, X } from "lucide-react";
-import { Article, RUBRICS } from "@/lib/types";
+import { ArticleSummary, RUBRICS } from "@/lib/types";
 import { formatShortTime } from "@/lib/utils";
 
 interface SearchModalProps {
   open: boolean;
   onClose: () => void;
-  articles: Article[];
+  articles: ArticleSummary[];
 }
 
 export function SearchModal({ open, onClose, articles }: SearchModalProps) {
@@ -52,7 +52,7 @@ export function SearchModal({ open, onClose, articles }: SearchModalProps) {
         art.deck.toLowerCase().includes(q) ||
         art.rubric.toLowerCase().includes(q) ||
         art.tags.some((t) => t.toLowerCase().includes(q)) ||
-        art.author.full_name.toLowerCase().includes(q)
+        art.author_name.toLowerCase().includes(q)
       );
     });
   }, [articles, query, selectedRubric]);

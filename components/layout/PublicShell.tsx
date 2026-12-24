@@ -1,19 +1,38 @@
 import React from "react";
 import { getPublishedArticles } from "@/lib/articles";
+import type { ArticleSummary } from "@/lib/types";
 import { EditorialAdSlot } from "@/components/ads/EditorialAdSlot";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 
 export async function PublicShell({ children }: { children: React.ReactNode }) {
   const articles = await getPublishedArticles();
-  const breakingArticle =
-    articles.find((a) => a.is_breaking) ?? articles[0] ?? null;
+  // Pass only slim summaries into the client header/search to minimize HTML/RSC payload
+  const summaries: ArticleSummary[] = articles.map((a) => ({
+    id: a.id,
+    slug: a.slug,
+    title: a.title,
+    deck: a.deck,
+    rubric: a.rubric,
+    tags: a.tags,
+    author_name: a.author.full_name,
+    published_at: a.published_at,
+    is_breaking: a.is_breaking,
+    is_featured: a.is_featured,
+  }));
+
+  // Use a breaking article that is distinct from the lead featured story so the bar isn't a duplicate
+  const leadId = (articles.find((a) => a.is_featured) ?? articles[0])?.id;
+  const breakingSummary =
+    summaries.find((a) => a.is_breaking && a.id !== leadId) ??
+    summaries.find((a) => a.id !== leadId) ??
+    null;
 
   return (
     <div className="min-h-screen flex flex-col bg-surface text-ink">
-      <SiteHeader articles={articles} breakingArticle={breakingArticle} />
+      <SiteHeader articles={summaries} breakingArticle={breakingSummary} />
 
-      {/* 1. Aesthetic Full-Width Masthead Ad Banner right below PUBLIKUM navbar on EVERY page */}
+      {/* 1. Masthead Ad Banner right below PUBLIKUM navbar on EVERY page */}
       <EditorialAdSlot variant="masthead" slotId="GLOBAL-MASTHEAD-01" />
 
       {/* 2. Main Editorial Canvas flanked by Sticky Left & Right Vertical Skyscraper Ad Rails on wide screens */}
@@ -24,7 +43,9 @@ export async function PublicShell({ children }: { children: React.ReactNode }) {
         </div>
 
         {/* Center Editorial Content */}
-        <main className="flex-1 min-w-0">{children}</main>
+        <main id="konten-utama" className="flex-1 min-w-0">
+          {children}
+        </main>
 
         {/* Right Vertical Skyscraper Rail (visible on wide desktop >= 1540px) */}
         <div className="hidden min-[1540px]:flex justify-start py-6 pl-3 pr-4">

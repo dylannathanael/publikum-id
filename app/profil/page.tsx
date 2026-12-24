@@ -7,9 +7,10 @@ import { PublikumLockup } from "@/components/brand/PublikumLogo";
 import { RUBRICS } from "@/lib/types";
 
 export const metadata: Metadata = {
-  title: "Profil & Redaksi",
+  title: "Susunan Redaksi",
   description:
-    "Mengenal PUBLIKUM (publikum.id), visi jurnalisme independen, standar redaksi, serta informasi kerjasama iklan dan media partner.",
+    "Susunan redaksi, standar editorial, dan informasi kerja sama PUBLIKUM (publikum.id).",
+  alternates: { canonical: "/profil/" },
 };
 
 export default function ProfilRedaksiPage() {

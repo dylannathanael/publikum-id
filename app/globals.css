@@ -64,6 +64,11 @@
     background-color: #e11d2e;
     color: #ffffff;
   }
+
+  :focus-visible {
+    outline: 2px solid #e11d2e;
+    outline-offset: 2px;
+  }
 }
 
 /* Editorial typography utilities */

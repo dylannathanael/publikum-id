@@ -4,6 +4,8 @@ import { ArrowRight, ArrowUpRight, Clock } from "lucide-react";
 import { PublicShell } from "@/components/layout/PublicShell";
 import { PublikumMonogram } from "@/components/brand/PublikumLogo";
 import { EditorialAdSlot } from "@/components/ads/EditorialAdSlot";
+import { EditorialImage } from "@/components/media/EditorialImage";
+import { FokusCarousel } from "@/components/home/FokusCarousel";
 import { getPublishedArticles } from "@/lib/articles";
 import { KAPITAL_METRICS } from "@/lib/mock-articles";
 import {
@@ -46,9 +48,10 @@ export default async function HomePage() {
                   href={`/berita/${leadArticle.slug}`}
                   className="group relative block w-full min-h-[440px] sm:min-h-[520px] lg:min-h-[580px] overflow-hidden bg-[#0B0B0D] rounded-[2px]"
                 >
-                  <img
+                  <EditorialImage
                     src={leadArticle.cover_image_url}
                     alt={leadArticle.title}
+                    priority
                     className={`absolute inset-0 h-full w-full object-cover group-hover:scale-[1.02] ${
                       isMonochromeRubric(leadArticle.rubric)
                         ? "editorial-photo-bw"
@@ -124,8 +127,8 @@ export default async function HomePage() {
                         href={`/berita/${art.slug}`}
                         className="group grid grid-cols-12 gap-3 items-start"
                       >
-                        <span className="col-span-2 font-display text-2xl font-extrabold leading-none tracking-[-0.04em] text-[#E4E4E7] dark:text-[#27272A] group-hover:text-[#E11D2E] transition-colors">
-                          0{index + 1}
+                        <span className="col-span-2 font-display text-2xl font-extrabold leading-none tracking-[-0.04em] text-[#A1A1AA] dark:text-[#71717A] group-hover:text-[#E11D2E] transition-colors">
+                          {index + 1}
                         </span>
                         <div className="col-span-10">
                           <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.1em]">
@@ -165,70 +168,17 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ===================================================================== */}
-      {/* 2. VISUAL STRIP — "FOKUS HARI INI" (4:5 VERTICAL VISUAL CARDS)       */}
-      {/* ===================================================================== */}
-      <section className="border-b border-[#E4E4E7] dark:border-[#27272A] bg-[#F4F4F0] dark:bg-[#111114] py-10">
-        <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
-            <div>
-              <div className="flex items-center gap-2 text-[11px] font-display font-extrabold uppercase tracking-[0.14em] text-[#E11D2E]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#E11D2E]" />
-                Visual Feed • 4:5 Editorial Cards
-              </div>
-              <h2 className="mt-1 font-display text-2xl sm:text-3xl font-extrabold tracking-[-0.03em]">
-                FOKUS HARI INI
-              </h2>
-            </div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#52525B] dark:text-[#A1A1AA]">
-              Geser Horizontal →
-            </p>
-          </div>
-
-          <div className="flex gap-4 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-2">
-            {fokusArticles.map((art) => (
-              <Link
-                key={art.id}
-                href={`/berita/${art.slug}`}
-                className="group relative aspect-[4/5] w-[264px] sm:w-[292px] shrink-0 snap-start overflow-hidden bg-[#0B0B0D] border border-[#27272A] rounded-[2px]"
-              >
-                <img
-                  src={art.cover_image_url}
-                  alt={art.title}
-                  className={`absolute inset-0 h-full w-full object-cover group-hover:scale-105 ${
-                    isMonochromeRubric(art.rubric)
-                      ? "editorial-photo-bw"
-                      : "editorial-photo"
-                  }`}
-                />
-                {/* Instagram Dark Vignette card framing */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0D] via-[#0B0B0D]/45 to-[#0B0B0D]/20" />
-
-                {/* Top Bar: Rubric Badge + Standalone P Monogram */}
-                <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
-                  <span className="bg-[#E11D2E] px-2 py-0.5 font-display text-[10px] font-extrabold uppercase tracking-[0.11em] text-white">
-                    {art.rubric}
-                  </span>
-                  <PublikumMonogram size={22} variant="light" />
-                </div>
-
-                {/* Bottom Card Typography */}
-                <div className="absolute inset-x-0 bottom-0 p-5">
-                  <h3 className="font-display text-[18px] font-extrabold leading-[1.18] tracking-[-0.025em] text-white line-clamp-4">
-                    {art.title}
-                  </h3>
-                  <div className="mt-3 pt-2.5 border-t border-white/20 flex items-center justify-between text-[10px] font-mono text-[#D4D4D8]">
-                    <span className="truncate max-w-[165px]">
-                      Foto: {art.cover_image_credit || "Redaksi PUBLIKUM"}
-                    </span>
-                    <ArrowUpRight className="h-3.5 w-3.5 text-[#E11D2E] shrink-0" />
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* 2. FOKUS HARI INI — Accessible Carousel */}
+      <FokusCarousel
+        items={fokusArticles.map((a) => ({
+          id: a.id,
+          slug: a.slug,
+          title: a.title,
+          rubric: a.rubric,
+          cover_image_url: a.cover_image_url,
+          published_at: a.published_at,
+        }))}
+      />
 
       {/* Tasteful Leaderboard Ad Slot (970x90) */}
       <EditorialAdSlot variant="leaderboard" slotId="HOME-TOP-01" />
@@ -283,7 +233,7 @@ export default async function HomePage() {
                       href={`/berita/${art.slug}`}
                       className="block overflow-hidden aspect-[16/9] border border-[#27272A] bg-[#141418]"
                     >
-                      <img
+                      <EditorialImage
                         src={art.cover_image_url}
                         alt={art.title}
                         className="h-full w-full object-cover editorial-photo-bw group-hover:scale-[1.03]"
@@ -400,7 +350,7 @@ export default async function HomePage() {
                   href={`/berita/${art.slug}`}
                   className="block aspect-[16/10] overflow-hidden bg-[#F4F4F0] dark:bg-[#141418] border border-[#E4E4E7] dark:border-[#27272A]"
                 >
-                  <img
+                  <EditorialImage
                     src={art.cover_image_url}
                     alt={art.title}
                     className="h-full w-full object-cover editorial-photo group-hover:scale-[1.03]"
@@ -471,7 +421,7 @@ export default async function HomePage() {
                       className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-start"
                     >
                       <div className="sm:col-span-5 aspect-[4/3] overflow-hidden border border-[#E4E4E7] dark:border-[#27272A] bg-[#F4F4F0] dark:bg-[#141418]">
-                        <img
+                        <EditorialImage
                           src={art.cover_image_url}
                           alt={art.title}
                           className="h-full w-full object-cover editorial-photo group-hover:scale-[1.03]"
@@ -525,7 +475,7 @@ export default async function HomePage() {
                       className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-start"
                     >
                       <div className="sm:col-span-5 aspect-[4/3] overflow-hidden border border-[#E4E4E7] dark:border-[#27272A] bg-[#F4F4F0] dark:bg-[#141418]">
-                        <img
+                        <EditorialImage
                           src={art.cover_image_url}
                           alt={art.title}
                           className="h-full w-full object-cover editorial-photo group-hover:scale-[1.03]"
@@ -601,7 +551,7 @@ export default async function HomePage() {
                 <div className="mt-7 pt-5 border-t border-[#E4E4E7] dark:border-[#27272A] flex items-center justify-between gap-4">
                   <div className="flex items-center gap-3 min-w-0">
                     {art.author.avatar_url && (
-                      <img
+                      <EditorialImage
                         src={art.author.avatar_url}
                         alt={art.author.full_name}
                         className="h-11 w-11 shrink-0 object-cover editorial-photo-bw border border-[#E4E4E7] dark:border-[#27272A]"
