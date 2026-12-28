@@ -212,7 +212,7 @@ CREATE POLICY "Editors and Pemred can read all articles"
   TO authenticated
   USING (public.is_editor_or_pemred());
 
--- D. Wartawan dapat INSERT artikel baru sebagai draft atau in_review (tidak bisa langsung published)
+-- D. Wartawan dapat INSERT artikel baru miliknya sendiri (termasuk published), tanpa bisa set breaking/featured
 DROP POLICY IF EXISTS "Wartawan can insert own drafts or review" ON public.articles;
 CREATE POLICY "Wartawan can insert own drafts or review"
   ON public.articles FOR INSERT
@@ -221,27 +221,25 @@ CREATE POLICY "Wartawan can insert own drafts or review"
     author_id = auth.uid()
     AND (
       public.is_editor_or_pemred()
-      OR (status IN ('draft', 'in_review') AND is_breaking = FALSE AND is_featured = FALSE)
+      OR (is_breaking = FALSE AND is_featured = FALSE)
     )
   );
 
--- E. Wartawan hanya dapat UPDATE artikel miliknya yang masih draft / in_review dan tidak bisa self-publish
+-- E. Wartawan hanya dapat UPDATE artikel miliknya sendiri (tidak bisa ubah breaking/featured atau berita orang lain)
 DROP POLICY IF EXISTS "Wartawan can update own draft or review articles" ON public.articles;
 CREATE POLICY "Wartawan can update own draft or review articles"
   ON public.articles FOR UPDATE
   TO authenticated
   USING (
     author_id = auth.uid()
-    AND status IN ('draft', 'in_review')
   )
   WITH CHECK (
     author_id = auth.uid()
-    AND status IN ('draft', 'in_review')
     AND is_breaking = FALSE
     AND is_featured = FALSE
   );
 
--- F. Editor & Pemred dapat UPDATE semua artikel, termasuk publish, breaking, featured, dan archive
+-- F. Editor & Pemred dapat UPDATE semua artikel, termasuk breaking, featured, dan archive
 DROP POLICY IF EXISTS "Editors and Pemred can update all articles" ON public.articles;
 CREATE POLICY "Editors and Pemred can update all articles"
   ON public.articles FOR UPDATE
@@ -249,17 +247,17 @@ CREATE POLICY "Editors and Pemred can update all articles"
   USING (public.is_editor_or_pemred())
   WITH CHECK (public.is_editor_or_pemred());
 
--- G. Penghapusan artikel: Pemred/Editor atau penulis untuk draft miliknya
+-- G. Penghapusan artikel: Pemred/Editor atau penulis hanya untuk berita miliknya sendiri
 DROP POLICY IF EXISTS "Delete draft or editor override" ON public.articles;
 CREATE POLICY "Delete draft or editor override"
   ON public.articles FOR DELETE
   TO authenticated
   USING (
     public.is_editor_or_pemred()
-    OR (author_id = auth.uid() AND status = 'draft')
+    OR author_id = auth.uid()
   );
 
--- 11. Storage Bucket: news-media (Public Read, Authenticated Upload)
+-- 11. Storage Bucket: news-media (Public Read, Owner-Only Modify/Delete)
 INSERT INTO storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 VALUES (
   'news-media',
@@ -279,13 +277,16 @@ DROP POLICY IF EXISTS "Authenticated journalists can upload news-media" ON stora
 CREATE POLICY "Authenticated journalists can upload news-media"
   ON storage.objects FOR INSERT
   TO authenticated
-  WITH CHECK (bucket_id = 'news-media');
+  WITH CHECK (bucket_id = 'news-media' AND owner = auth.uid());
 
 DROP POLICY IF EXISTS "Authenticated journalists can update news-media" ON storage.objects;
 CREATE POLICY "Authenticated journalists can update news-media"
   ON storage.objects FOR UPDATE
   TO authenticated
-  USING (bucket_id = 'news-media');
+  USING (
+    bucket_id = 'news-media'
+    AND (owner = auth.uid() OR public.is_editor_or_pemred())
+  );
 
 DROP POLICY IF EXISTS "Editors and Pemred can delete news-media" ON storage.objects;
 CREATE POLICY "Editors and Pemred can delete news-media"
@@ -293,5 +294,5 @@ CREATE POLICY "Editors and Pemred can delete news-media"
   TO authenticated
   USING (
     bucket_id = 'news-media'
-    AND public.is_editor_or_pemred()
+    AND (owner = auth.uid() OR public.is_editor_or_pemred())
   );
