@@ -109,65 +109,32 @@ export default async function ArticlePage({ params }: PageProps) {
       : `${siteUrl}${article.cover_image_url}`
     : `${siteUrl}/images/og-default.jpg`;
 
-  // JSON-LD NewsArticle + BreadcrumbList Schema
+  // Single NewsArticle JSON-LD (Organization + WebSite @graph lives once in app/layout.tsx)
   const jsonLd = {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "NewsArticle",
-        headline: article.title,
-        description: article.deck,
-        image: [absImg],
-        datePublished: article.published_at ?? article.created_at,
-        dateModified: article.updated_at || article.published_at || article.created_at,
-        articleSection: article.rubric,
-        keywords: article.tags.join(", "),
-        inLanguage: "id-ID",
-        author: {
-          "@type": "Organization",
-          name: article.author.full_name,
-          url: `${siteUrl}/profil/`,
-        },
-        publisher: {
-          "@type": "NewsMediaOrganization",
-          name: "PUBLIKUM",
-          url: siteUrl,
-          logo: {
-            "@type": "ImageObject",
-            url: `${siteUrl}/icon-512.png`,
-            width: 512,
-            height: 512,
-          },
-        },
-        mainEntityOfPage: {
-          "@type": "WebPage",
-          "@id": `${siteUrl}/berita/${article.slug}/`,
-        },
-      },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Beranda",
-            item: `${siteUrl}/`,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: article.rubric,
-            item: `${siteUrl}/rubrik/${getRubricSlug(article.rubric)}/`,
-          },
-          {
-            "@type": "ListItem",
-            position: 3,
-            name: article.title,
-            item: `${siteUrl}/berita/${article.slug}/`,
-          },
-        ],
-      },
-    ],
+    "@type": "NewsArticle",
+    headline: article.title,
+    description: article.deck,
+    image: [absImg],
+    datePublished: article.published_at ?? article.created_at,
+    dateModified: article.updated_at || article.published_at || article.created_at,
+    articleSection: article.rubric,
+    keywords: article.tags.join(", "),
+    inLanguage: "id-ID",
+    author: {
+      "@type": "Organization",
+      name: article.author.full_name === "Redaksi PUBLIKUM"
+        ? "Tim Redaksi PUBLIKUM"
+        : article.author.full_name,
+      url: `${siteUrl}/profil/`,
+    },
+    publisher: {
+      "@id": `${siteUrl}/#organization`,
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${siteUrl}/berita/${article.slug}/`,
+    },
   };
 
   return (
@@ -199,7 +166,7 @@ export default async function ArticlePage({ params }: PageProps) {
                 {article.rubric}
               </Link>
             </div>
-            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#52525B] dark:text-[#A1A1AA]">
+            <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#52525B] dark:text-[#A1A1AA]">
               <Clock className="h-3.5 w-3.5 text-[#E11D2E]" />
               Estimasi {readingMinutes} menit baca
             </span>
@@ -211,12 +178,12 @@ export default async function ArticlePage({ params }: PageProps) {
           <div className="flex items-center gap-2.5">
             <Link
               href={`/rubrik/${getRubricSlug(article.rubric)}`}
-              className="bg-[#E11D2E] px-2.5 py-1 font-display text-[11px] font-extrabold uppercase tracking-[0.12em] text-white"
+              className="bg-[#E11D2E] px-2.5 py-1 font-display text-xs font-extrabold uppercase tracking-[0.12em] text-white"
             >
               {article.rubric}
             </Link>
             {article.is_breaking && (
-              <span className="inline-flex items-center gap-1.5 border border-[#E11D2E] px-2 py-0.5 font-display text-[10px] font-extrabold uppercase tracking-[0.1em] text-[#E11D2E]">
+              <span className="inline-flex items-center gap-1.5 border border-[#E11D2E] px-2 py-0.5 font-display text-xs font-extrabold uppercase tracking-[0.1em] text-[#E11D2E]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#E11D2E] live-dot-pulse" />
                 Breaking
               </span>
@@ -252,11 +219,15 @@ export default async function ArticlePage({ params }: PageProps) {
                 </div>
               )}
               <div>
-                <p className="font-display text-sm font-bold leading-tight">
-                  {article.author.full_name}
-                  <span className="ml-2 font-mono text-[10px] font-normal uppercase tracking-[0.08em] text-[#52525B] dark:text-[#A1A1AA]">
-                    • {getRoleLabel(article.author.role)}
-                  </span>
+                <p className="font-sans text-sm font-bold leading-tight">
+                  {article.author.full_name === "Redaksi PUBLIKUM"
+                    ? "Tim Redaksi PUBLIKUM"
+                    : article.author.full_name}
+                  {article.author.full_name !== "Redaksi PUBLIKUM" && (
+                    <span className="ml-2 font-mono text-xs font-normal uppercase tracking-[0.06em] text-[#52525B] dark:text-[#A1A1AA]">
+                      • {getRoleLabel(article.author.role)}
+                    </span>
+                  )}
                 </p>
                 <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 font-mono text-xs text-[#52525B] dark:text-[#A1A1AA]">
                   <time dateTime={article.published_at ?? article.created_at}>
@@ -325,7 +296,7 @@ export default async function ArticlePage({ params }: PageProps) {
               aria-label="Sumber Primer"
               className="mt-10 border border-[#E4E4E7] dark:border-[#27272A] bg-[#F4F4F0]/60 dark:bg-[#111114] p-5"
             >
-              <h2 className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#E11D2E] mb-3">
+              <h2 className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#E11D2E] mb-3">
                 Sumber &amp; Referensi
               </h2>
               <ul className="space-y-2 text-sm">
@@ -349,13 +320,13 @@ export default async function ArticlePage({ params }: PageProps) {
           {/* Tags */}
           {article.tags.length > 0 && (
             <div className="mt-10 pt-6 border-t border-[#E4E4E7] dark:border-[#27272A] flex flex-wrap items-center gap-2">
-              <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#52525B] dark:text-[#A1A1AA] mr-2">
+              <span className="font-mono text-xs uppercase tracking-[0.1em] text-[#52525B] dark:text-[#A1A1AA] mr-2">
                 Topik:
               </span>
               {article.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="border border-[#E4E4E7] dark:border-[#27272A] bg-[#F4F4F0] dark:bg-[#141418] px-3 py-1 font-mono text-[11px] text-[#0B0B0D] dark:text-[#E4E4E7]"
+                  className="border border-[#E4E4E7] dark:border-[#27272A] bg-[#F4F4F0] dark:bg-[#141418] px-3 py-1 font-mono text-xs text-[#0B0B0D] dark:text-[#E4E4E7]"
                 >
                   #{tag}
                 </span>
@@ -373,7 +344,7 @@ export default async function ArticlePage({ params }: PageProps) {
               />
             )}
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#E11D2E] font-semibold">
+              <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#E11D2E] font-semibold">
                 {getRoleLabel(article.author.role)}
               </p>
               <h3 className="mt-0.5 font-display text-base font-extrabold">
@@ -419,7 +390,7 @@ export default async function ArticlePage({ params }: PageProps) {
                       }`}
                     />
                   </Link>
-                  <div className="mt-3 flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.08em]">
+                  <div className="mt-3 flex items-center gap-2 text-xs font-mono uppercase tracking-[0.08em]">
                     <span className="font-display font-bold text-[#E11D2E]">
                       {rel.rubric}
                     </span>

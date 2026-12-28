@@ -14,6 +14,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   --bg-primary: #0b0b0d;
   --bg-secondary: #141418;
   --bg-elevated: #111114;
@@ -41,6 +42,7 @@
 
   --font-display: var(--font-plus-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
   --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), "Newsreader", Georgia, serif;
   --font-editorial: var(--font-newsreader), "Newsreader", Georgia, serif;
 }
 
@@ -49,15 +51,21 @@
     background-color: var(--bg-primary);
     color: var(--text-primary);
     scroll-behavior: smooth;
+    font-family: var(--font-inter), "Inter", system-ui, sans-serif;
   }
 
   body {
     background-color: var(--bg-primary);
     color: var(--text-primary);
-    font-family: var(--font-sans);
+    font-family: var(--font-inter), "Inter", system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-newsreader), "Newsreader", Georgia, serif;
   }
 
   ::selection {
@@ -69,6 +77,22 @@
     outline: 2px solid #e11d2e;
     outline-offset: 2px;
   }
+}
+
+/* Dark mode scrollbar styling */
+.dark ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.dark ::-webkit-scrollbar-track {
+  background: #0b0b0d;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border: 2px solid #0b0b0d;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
 }
 
 /* Editorial typography utilities */

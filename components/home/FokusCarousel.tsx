@@ -35,17 +35,17 @@ export function FokusCarousel({ items }: { items: FokusItem[] }) {
       <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
           <div>
-            <div className="flex items-center gap-2 text-[11px] font-display font-extrabold uppercase tracking-[0.14em] text-[#E11D2E]">
+            <div className="flex items-center gap-2 text-xs font-display font-extrabold uppercase tracking-[0.14em] text-[#E11D2E]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#E11D2E]" />
               Pilihan Redaksi
             </div>
-            <h2 className="mt-1 font-display text-2xl sm:text-3xl font-extrabold tracking-[-0.03em]">
+            <h2 className="mt-1 font-serif text-2xl sm:text-3xl font-semibold tracking-[-0.02em]">
               FOKUS HARI INI
             </h2>
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="hidden sm:inline font-mono text-[11px] uppercase tracking-[0.08em] text-[#52525B] dark:text-[#A1A1AA]">
+            <span className="hidden sm:inline font-mono text-xs uppercase tracking-[0.08em] text-[#52525B] dark:text-[#A1A1AA]">
               Geser untuk lihat lainnya
             </span>
             <div className="flex items-center gap-1.5">
@@ -93,14 +93,14 @@ export function FokusCarousel({ items }: { items: FokusItem[] }) {
               <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0D] via-[#0B0B0D]/45 to-[#0B0B0D]/20" />
 
               <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
-                <span className="bg-[#E11D2E] px-2 py-0.5 font-display text-[10px] font-extrabold uppercase tracking-[0.11em] text-white">
+                <span className="bg-[#E11D2E] px-2 py-0.5 font-display text-xs font-extrabold uppercase tracking-[0.11em] text-white">
                   {art.rubric}
                 </span>
                 <PublikumMonogram size={22} variant="light" />
               </div>
 
               <div className="absolute bottom-4 left-4 right-4">
-                <time className="block font-mono text-[10px] uppercase tracking-[0.1em] text-[#D4D4D8] mb-1.5">
+                <time className="block font-mono text-xs uppercase tracking-[0.1em] text-[#D4D4D8] mb-1.5">
                   {formatShortTime(art.published_at)}
                 </time>
                 <h3 className="font-display text-[17px] font-extrabold leading-[1.22] tracking-[-0.02em] text-white group-hover:text-[#FCA5A5] transition-colors">

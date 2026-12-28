@@ -63,6 +63,7 @@ CREATE TABLE IF NOT EXISTS public.articles (
   cover_image_credit TEXT NOT NULL DEFAULT '',
   summary_points JSONB NOT NULL DEFAULT '[]'::jsonb,
   timeline_events JSONB NOT NULL DEFAULT '[]'::jsonb,
+  sources JSONB NOT NULL DEFAULT '[]'::jsonb,
   content_markdown TEXT NOT NULL DEFAULT '',
   tags TEXT[] NOT NULL DEFAULT '{}'::text[],
   author_id UUID NOT NULL REFERENCES public.profiles(id) ON DELETE RESTRICT,

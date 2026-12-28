@@ -49,7 +49,7 @@ export function RubricArchiveView({
         <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <div className="flex items-center gap-2 text-[11px] font-display font-extrabold uppercase tracking-[0.14em] text-[#E11D2E]">
+              <div className="flex items-center gap-2 text-xs font-display font-extrabold uppercase tracking-[0.14em] text-[#E11D2E]">
                 <span className="h-2 w-2 rounded-full bg-[#E11D2E]" />
                 ARSIP RUBRIK PUBLIKUM
               </div>
@@ -77,7 +77,7 @@ export function RubricArchiveView({
               <button
                 type="button"
                 onClick={() => setSelectedTag("SEMUA")}
-                className={`px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] transition-colors ${
+                className={`px-3 py-1.5 font-mono text-xs uppercase tracking-[0.08em] transition-colors ${
                   selectedTag === "SEMUA"
                     ? "bg-[#E11D2E] text-white"
                     : "border border-current/20 hover:border-[#E11D2E]"
@@ -90,7 +90,7 @@ export function RubricArchiveView({
                   key={tag}
                   type="button"
                   onClick={() => setSelectedTag(tag)}
-                  className={`px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] transition-colors ${
+                  className={`px-3 py-1.5 font-mono text-xs uppercase tracking-[0.08em] transition-colors ${
                     selectedTag === tag
                       ? "bg-[#E11D2E] text-white"
                       : "border border-current/20 hover:border-[#E11D2E]"
@@ -131,7 +131,7 @@ export function RubricArchiveView({
                 </Link>
                 <div className="lg:col-span-5 flex flex-col justify-between">
                   <div>
-                    <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.08em]">
+                    <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.08em]">
                       <span className="bg-[#E11D2E] px-2 py-0.5 font-display font-extrabold text-white">
                         Pilihan {rubric.name}
                       </span>
@@ -191,7 +191,7 @@ export function RubricArchiveView({
                           }`}
                         />
                       </Link>
-                      <div className="mt-4 flex items-center gap-2 text-[11px] font-mono text-[#52525B] dark:text-[#A1A1AA]">
+                      <div className="mt-4 flex items-center gap-2 text-xs font-mono text-[#52525B] dark:text-[#A1A1AA]">
                         <Clock className="h-3 w-3 text-[#E11D2E]" />
                         <span>{estimateReadingTime(art.content_markdown)} mnt</span>
                         <span>•</span>

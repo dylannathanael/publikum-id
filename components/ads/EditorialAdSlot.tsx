@@ -1,4 +1,6 @@
-import React from "react";
+"use client";
+
+import React, { useEffect, useState } from "react";
 
 export type AdVariant =
   | "masthead"
@@ -19,7 +21,6 @@ interface AdCreative {
   alt: string;
   width: number;
   height: number;
-  brand: string;
 }
 
 const SPARK: AdCreative = {
@@ -28,7 +29,6 @@ const SPARK: AdCreative = {
   alt: "Spark Solution Indonesia — Legal, HR, & Strategi Bisnis dalam Satu Retainer",
   width: 2000,
   height: 250,
-  brand: "Spark Solution Indonesia",
 };
 const IMAPPI: AdCreative = {
   href: "https://imappi.id",
@@ -36,7 +36,6 @@ const IMAPPI: AdCreative = {
   alt: "IMAPPI — Satu Wadah Gotong Royong Profesional & Pengusaha",
   width: 500,
   height: 2000,
-  brand: "IMAPPI",
 };
 const PROFFICE: AdCreative = {
   href: "https://proffice.id",
@@ -44,17 +43,24 @@ const PROFFICE: AdCreative = {
   alt: "PROFFICE — Virtual Office & Serviced Office Siap Pakai untuk Bisnis Naik Kelas",
   width: 2000,
   height: 500,
-  brand: "PROFFICE",
 };
 
-function Creative({ ad, eager }: { ad: AdCreative; eager?: boolean }) {
+function Creative({
+  ad,
+  eager,
+  onBroken,
+}: {
+  ad: AdCreative;
+  eager?: boolean;
+  onBroken: () => void;
+}) {
   const webpSrc = ad.src.replace(/\.jpg$/, ".webp");
   return (
     <a
       href={ad.href}
       target="_blank"
       rel="sponsored noopener noreferrer"
-      className="block overflow-hidden border border-[#E4E4E7] dark:border-[#27272A] bg-white hover:opacity-95 transition-opacity"
+      className="block overflow-hidden rounded-[2px] border border-[#E4E4E7] dark:border-white/15 bg-white dark:bg-[#141418] hover:opacity-95 transition-opacity"
       style={{ aspectRatio: `${ad.width} / ${ad.height}` }}
     >
       <picture>
@@ -64,7 +70,8 @@ function Creative({ ad, eager }: { ad: AdCreative; eager?: boolean }) {
           alt={ad.alt}
           width={ad.width}
           height={ad.height}
-          className="w-full h-full block object-cover"
+          onError={onBroken}
+          className="w-full h-full block object-cover dark:brightness-90 dark:contrast-105"
           loading={eager ? "eager" : "lazy"}
           decoding="async"
         />
@@ -74,17 +81,33 @@ function Creative({ ad, eager }: { ad: AdCreative; eager?: boolean }) {
 }
 
 const LABEL =
-  "block mb-1 font-sans text-[10px] uppercase tracking-[0.14em] text-[#52525B] dark:text-[#A1A1AA]";
+  "block mb-1.5 font-sans text-xs uppercase tracking-[0.1em] text-[#52525B] dark:text-[#A1A1AA]";
 
 /**
  * Direct-ad placements (no internal slot IDs shown to readers).
- * Fixed aspect ratios keep layout stable (no CLS).
+ * - Fixed aspect ratios keep layout stable (no CLS).
+ * - Skyscraper only mounts on wide viewports (>= 1540px) so no hidden 0x0 image exists at 1280px.
+ * - Broken creatives auto-hide cleanly.
  */
 export function EditorialAdSlot({
   variant = "leaderboard",
   slotId = "ad",
   className = "",
 }: EditorialAdSlotProps) {
+  const [hidden, setHidden] = useState(false);
+  const [isWideRail, setIsWideRail] = useState(false);
+
+  useEffect(() => {
+    if (variant !== "skyscraper") return;
+    const mq = window.matchMedia("(min-width: 1540px)");
+    const update = () => setIsWideRail(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, [variant]);
+
+  if (hidden) return null;
+
   if (variant === "masthead") {
     return (
       <section
@@ -94,13 +117,14 @@ export function EditorialAdSlot({
       >
         <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 py-3">
           <span className={LABEL}>Iklan</span>
-          <Creative ad={SPARK} eager />
+          <Creative ad={SPARK} eager onBroken={() => setHidden(true)} />
         </div>
       </section>
     );
   }
 
   if (variant === "skyscraper") {
+    if (!isWideRail) return null;
     return (
       <aside
         aria-label="Iklan"
@@ -109,7 +133,7 @@ export function EditorialAdSlot({
       >
         <div className="sticky top-24">
           <span className={LABEL}>Iklan</span>
-          <Creative ad={IMAPPI} />
+          <Creative ad={IMAPPI} eager onBroken={() => setHidden(true)} />
         </div>
       </aside>
     );
@@ -119,7 +143,7 @@ export function EditorialAdSlot({
     return (
       <aside aria-label="Iklan" data-ad-slot={slotId} className={`my-9 ${className}`}>
         <span className={LABEL}>Iklan</span>
-        <Creative ad={PROFFICE} />
+        <Creative ad={PROFFICE} onBroken={() => setHidden(true)} />
       </aside>
     );
   }
@@ -133,7 +157,7 @@ export function EditorialAdSlot({
       >
         <div className="mx-auto max-w-[1040px] px-4 sm:px-6">
           <span className={LABEL}>Iklan</span>
-          <Creative ad={PROFFICE} />
+          <Creative ad={PROFFICE} onBroken={() => setHidden(true)} />
         </div>
       </section>
     );
@@ -147,7 +171,7 @@ export function EditorialAdSlot({
     >
       <div className="mx-auto max-w-[1120px] px-4 sm:px-6">
         <span className={LABEL}>Iklan</span>
-        <Creative ad={SPARK} />
+        <Creative ad={PROFFICE} onBroken={() => setHidden(true)} />
       </div>
     </section>
   );

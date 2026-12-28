@@ -32,11 +32,17 @@ export const MOCK_PROFILES: Profile[] = [
 
 const [redaksi] = MOCK_PROFILES;
 
-export const KAPITAL_METRICS = [
-  { label: "IHSG", value: "7.842,15", change: "+0,68%", positive: true },
-  { label: "USD / IDR", value: "Rp15.890", change: "-0,24%", positive: true },
-  { label: "BI-Rate", value: "5,50%", change: "Tetap", positive: true },
-  { label: "PDB Q3-2026", value: "5,45%", change: "YoY", positive: true },
+export const KAPITAL_METRICS: {
+  label: string;
+  value: string;
+  change: string;
+  positive: boolean;
+  trend: "up" | "down" | "neutral";
+}[] = [
+  { label: "IHSG", value: "7.842,15", change: "+0,68%", positive: true, trend: "up" },
+  { label: "USD / IDR", value: "Rp15.890", change: "-0,24%", positive: false, trend: "down" },
+  { label: "BI-Rate", value: "5,50%", change: "Tetap", positive: true, trend: "neutral" },
+  { label: "PDB Q3-2026", value: "5,45%", change: "YoY", positive: true, trend: "neutral" },
 ];
 
 export const MOCK_ARTICLES: Article[] = [
@@ -55,7 +61,7 @@ export const MOCK_ARTICLES: Article[] = [
       "/images/nataru-jakarta.jpg",
     cover_image_caption:
       "Arus penumpang dan warga yang memadati simpul transportasi publik menjelang puncak libur Natal 2026 dan Tahun Baru 2027.",
-    cover_image_credit: "Ilustrasi — Unsplash",
+    cover_image_credit: "Ilustrasi Redaksi PUBLIKUM",
     summary_points: [
       "Pemerintah memproyeksikan 127,78 juta pergerakan masyarakat selama periode libur Natal 2026 dan Tahun Baru 2027.",
       "Presiden memimpin rapat khusus guna memastikan pasokan BBM, elpiji 3 kg, dan pangan pokok aman di seluruh jalur mudik.",
@@ -128,7 +134,7 @@ Masyarakat yang merencanakan perjalanan diminta memesan tiket melalui kanal resm
       "/images/ump-pekerja.jpg",
     cover_image_caption:
       "Pekerja profesional muda berdiskusi di ruang kerja. Penetapan UMP 2027 menjadi sorotan utama pekerja dan pelaku usaha menjelang pergantian tahun.",
-    cover_image_credit: "Ilustrasi — Unsplash",
+    cover_image_credit: "Ilustrasi Redaksi PUBLIKUM",
     summary_points: [
       "Seluruh 38 provinsi telah merampungkan pengumuman UMP 2027 dengan variasi kenaikan yang mencolok antarwilayah.",
       "DKI Jakarta menetapkan kenaikan sekitar 7 persen, sementara beberapa daerah menghadapi penyesuaian terbatas akibat perlambatan ekonomi lokal.",
@@ -327,7 +333,7 @@ Sudah saatnya diskusi kesejahteraan pekerja bergeser dari sekadar debat persenta
       "/images/bulog-sawah.jpg",
     cover_image_caption:
       "Aktivitas pertanian dan pengolahan hasil panen. Penyerapan gabah domestik mencetak rekor baru sepanjang 2026.",
-    cover_image_credit: "Ilustrasi — Unsplash",
+    cover_image_credit: "Ilustrasi Redaksi PUBLIKUM",
     summary_points: [
       "Perum Bulog mencatat sejarah baru dengan menyerap 4,46 juta ton beras dari petani domestik sepanjang 2026.",
       "Cadangan beras pemerintah yang kuat membantu meredam lonjakan harga beras meski permintaan meningkat jelang Natal.",
@@ -389,7 +395,7 @@ Kuatnya cadangan beras pemerintah memberi ruang manuver yang lebih lega bagi sta
       "/images/umkm-kopi.jpg",
     cover_image_caption:
       "Pelaku usaha kedai kopi dan UMKM melayani pelanggan. Efisiensi biaya operasional dan dana cadangan menjadi fokus memasuki 2027.",
-    cover_image_credit: "Ilustrasi — Unsplash",
+    cover_image_credit: "Ilustrasi Redaksi PUBLIKUM",
     summary_points: [
       "Pergerakan harga emas Antam di pekan ketiga Desember 2026 kembali menarik minat investor ritel sebagai instrumen lindung nilai.",
       "Harga sejumlah bahan pangan pokok mengalami kenaikan musiman menjelang Natal dan Tahun Baru.",
@@ -429,7 +435,7 @@ Ketidakpastian ekonomi global dan fluktuasi nilai tukar membuat banyak investor 
       "/images/cuaca-hujan.jpg",
     cover_image_caption:
       "Warga melintasi jalan kota di bawah guyuran hujan lebat. BMKG mengeluarkan status waspada cuaca ekstrem hingga akhir Desember 2026.",
-    cover_image_credit: "Ilustrasi — Unsplash",
+    cover_image_credit: "Ilustrasi Redaksi PUBLIKUM",
     summary_points: [
       "BMKG memperingatkan potensi hujan lebat disertai angin kencang di Yogyakarta, Jawa Tengah, dan sebagian besar Pulau Jawa pada 21–24 Desember 2026.",
       "Potensi banjir rob turut membayangi wilayah pesisir Medan dan pantai utara hingga 28 Desember 2026.",
@@ -468,7 +474,7 @@ Pemerintah daerah bersama relawan kebencanaan telah menyiagakan pompa air, posko
       "/images/kereta-whoosh.jpg",
     cover_image_caption:
       "Pelancong muda menyiapkan perjalanan liburan akhir tahun menggunakan moda transportasi publik modern.",
-    cover_image_credit: "Ilustrasi — Unsplash",
+    cover_image_credit: "Ilustrasi Redaksi PUBLIKUM",
     summary_points: [
       "Fasilitas hotel transit berdurasi 4 jam di dalam Stasiun Gambir ramai diperbincangkan warganet karena dinilai praktis bagi penumpang kereta malam.",
       "KCIC menyediakan 659.898 kursi kereta cepat Whoosh selama libur Nataru untuk melayani tren liburan singkat (short getaway).",

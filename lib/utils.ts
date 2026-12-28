@@ -75,6 +75,17 @@ export function formatShortTime(dateInput: string | null): string {
   return `${hh}.${mm} WIB`;
 }
 
+export function isBreakingActive(
+  publishedAt: string | null | undefined,
+  isBreaking: boolean
+): boolean {
+  if (!isBreaking || !publishedAt) return false;
+  const ts = new Date(publishedAt).getTime();
+  if (Number.isNaN(ts)) return false;
+  const ageMs = Date.now() - ts;
+  return ageMs >= 0 && ageMs < 24 * 60 * 60 * 1000;
+}
+
 export function estimateReadingTime(markdown: string): number {
   const cleaned = markdown
     .replace(/[#>*_`~[\]()]/g, " ")

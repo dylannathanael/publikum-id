@@ -15,7 +15,7 @@ export function KronikTimeline({ events }: KronikTimelineProps) {
     >
       <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-[#27272A]">
         <div>
-          <div className="flex items-center gap-2 text-[10px] font-display font-extrabold uppercase tracking-[0.14em] text-[#E11D2E]">
+          <div className="flex items-center gap-2 text-xs font-display font-extrabold uppercase tracking-[0.14em] text-[#E11D2E]">
             <span className="h-2 w-2 rounded-full bg-[#E11D2E]" />
             KRONIK • LINIMASA TERVERIFIKASI
           </div>
@@ -45,7 +45,7 @@ export function KronikTimeline({ events }: KronikTimelineProps) {
                   {ev.date}
                 </time>
                 {isLatest && (
-                  <span className="bg-[#E11D2E] px-2 py-0.5 font-display text-[10px] font-extrabold uppercase tracking-[0.1em] text-white">
+                  <span className="bg-[#E11D2E] px-2 py-0.5 font-display text-xs font-extrabold uppercase tracking-[0.1em] text-white">
                     Posisi Terbaru
                   </span>
                 )}

@@ -52,7 +52,7 @@ export function SiteFooter() {
           </div>
 
           <div className="lg:col-span-2">
-            <h3 className="font-display text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#52525B] dark:text-[#A1A1AA]">
+            <h3 className="font-display text-xs font-extrabold uppercase tracking-[0.12em] text-[#52525B] dark:text-[#A1A1AA]">
               Rubrik
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm font-medium">
@@ -70,7 +70,7 @@ export function SiteFooter() {
           </div>
 
           <div className="lg:col-span-2">
-            <h3 className="font-display text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#52525B] dark:text-[#A1A1AA]">
+            <h3 className="font-display text-xs font-extrabold uppercase tracking-[0.12em] text-[#52525B] dark:text-[#A1A1AA]">
               Redaksi
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm font-medium">
@@ -135,7 +135,7 @@ export function SiteFooter() {
 
           <div className="lg:col-span-4">
             <div className="border border-[#E4E4E7] dark:border-[#27272A] bg-white dark:bg-[#141418] p-6">
-              <div className="flex items-center gap-2 text-[10px] font-display font-extrabold uppercase tracking-[0.12em] text-[#E11D2E]">
+              <div className="flex items-center gap-2 text-xs font-display font-extrabold uppercase tracking-[0.12em] text-[#E11D2E]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#E11D2E]" />
                 Buletin Harian • 07.00 WIB
               </div>
@@ -180,7 +180,7 @@ export function SiteFooter() {
 
         <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#52525B] dark:text-[#A1A1AA]">
           <p>© 2026 PUBLIKUM (publikum.id). Hak cipta dilindungi.</p>
-          <p className="font-mono text-[11px]">
+          <p className="font-mono text-xs">
             Jakarta, Indonesia • Newsroom Digital Independen
           </p>
         </div>

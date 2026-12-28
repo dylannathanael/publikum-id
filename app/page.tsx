@@ -24,8 +24,10 @@ export default async function HomePage() {
     .filter((a) => a.id !== leadArticle?.id)
     .slice(0, 5);
 
-  // Horizontal 4:5 Instagram-native visual strip ("FOKUS HARI INI")
-  const fokusArticles = articles.slice(0, 6);
+  // Horizontal 4:5 visual strip ("FOKUS HARI INI") — exclude lead hero story
+  const fokusArticles = articles
+    .filter((a) => a.slug !== leadArticle?.slug)
+    .slice(0, 6);
 
   const kronikArticles = articles.filter((a) => a.rubric === "KRONIK");
   const kapitalArticles = articles.filter((a) => a.rubric === "KAPITAL");
@@ -64,17 +66,17 @@ export default async function HomePage() {
 
                   {/* Top Left Editorial Marker */}
                   <div className="absolute top-5 left-5 right-5 flex items-center justify-between">
-                    <span className="inline-flex items-center gap-1.5 bg-[#E11D2E] px-2.5 py-1 font-display text-[11px] font-extrabold uppercase tracking-[0.12em] text-white">
+                    <span className="inline-flex items-center gap-1.5 bg-[#E11D2E] px-2.5 py-1 font-sans text-xs font-extrabold uppercase tracking-[0.1em] text-white">
                       {leadArticle.rubric}
                     </span>
-                    <span className="bg-[#0B0B0D]/75 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-[#E4E4E7]">
+                    <span className="bg-[#0B0B0D]/75 px-2.5 py-1 font-mono text-xs uppercase tracking-[0.06em] text-[#E4E4E7]">
                       Laporan Utama
                     </span>
                   </div>
 
                   {/* Bottom Editorial Typography Stack */}
                   <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8 lg:p-9">
-                    <h1 className="font-display text-2xl sm:text-4xl lg:text-[2.55rem] font-extrabold leading-[1.09] tracking-[-0.03em] text-white group-hover:text-[#F4F4F0] transition-colors">
+                    <h1 className="font-serif text-2xl sm:text-4xl lg:text-[2.65rem] font-semibold leading-[1.1] tracking-[-0.02em] text-white group-hover:text-[#F4F4F0] transition-colors">
                       {leadArticle.title}
                     </h1>
                     <p className="mt-3.5 max-w-2xl font-editorial italic text-base sm:text-lg leading-snug text-[#E4E4E7]">
@@ -96,7 +98,7 @@ export default async function HomePage() {
                     </div>
                   </div>
                 </Link>
-                <p className="mt-2.5 text-[11px] text-[#52525B] dark:text-[#A1A1AA]">
+                <p className="mt-2.5 text-xs text-[#52525B] dark:text-[#A1A1AA]">
                   {leadArticle.cover_image_caption}{" "}
                   <span className="font-mono text-[#0B0B0D] dark:text-[#D4D4D8]">
                     Foto: {leadArticle.cover_image_credit}
@@ -115,7 +117,7 @@ export default async function HomePage() {
                       THE BRIEF • TERKINI
                     </h2>
                   </div>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#52525B] dark:text-[#A1A1AA]">
+                  <span className="font-mono text-xs uppercase tracking-[0.08em] text-[#52525B] dark:text-[#A1A1AA]">
                     15 Detik Pahami Hari Ini
                   </span>
                 </div>
@@ -131,7 +133,7 @@ export default async function HomePage() {
                           {index + 1}
                         </span>
                         <div className="col-span-10">
-                          <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.1em]">
+                          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.1em]">
                             <span className="text-[#E11D2E]">{art.rubric}</span>
                             <span className="text-[#52525B]">•</span>
                             <time className="font-mono font-normal text-[#52525B] dark:text-[#A1A1AA]">
@@ -180,8 +182,7 @@ export default async function HomePage() {
         }))}
       />
 
-      {/* Tasteful Leaderboard Ad Slot (970x90) */}
-      <EditorialAdSlot variant="leaderboard" slotId="HOME-TOP-01" />
+
 
       {/* ===================================================================== */}
       {/* 3. DEDICATED KRONIK SHOWCASE BAND (OBSIDIAN #0B0B0D FULL-BLEED)      */}
@@ -190,7 +191,7 @@ export default async function HomePage() {
         <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-end justify-between gap-4 pb-6 border-b border-[#27272A]">
             <div>
-              <div className="flex items-center gap-2 text-[11px] font-display font-extrabold uppercase tracking-[0.15em] text-[#E11D2E]">
+              <div className="flex items-center gap-2 text-xs font-display font-extrabold uppercase tracking-[0.15em] text-[#E11D2E]">
                 <span className="h-2 w-2 rounded-full bg-[#E11D2E]" />
                 FORMAT KHAS PUBLIKUM
               </div>
@@ -240,7 +241,7 @@ export default async function HomePage() {
                       />
                     </Link>
 
-                    <div className="mt-5 flex items-center gap-3 text-[11px] font-mono uppercase tracking-[0.08em]">
+                    <div className="mt-5 flex items-center gap-3 text-xs font-mono uppercase tracking-[0.08em]">
                       <span className="bg-[#E11D2E] px-2 py-0.5 font-display font-extrabold text-white">
                         KRONIK
                       </span>
@@ -266,7 +267,7 @@ export default async function HomePage() {
                   {/* Mini Horizontal Timeline Preview */}
                   {previewNodes.length > 0 && (
                     <div className="mt-6 pt-5 border-t border-[#27272A]">
-                      <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#71717A] mb-3">
+                      <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#71717A] mb-3">
                         Pratinjau Linimasa: Awal → Eskalasi → Posisi Terbaru
                       </p>
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 relative">
@@ -282,7 +283,7 @@ export default async function HomePage() {
                                   : "bg-[#E11D2E]"
                               }`}
                             />
-                            <span className="block font-mono text-[10px] text-[#E11D2E] uppercase">
+                            <span className="block font-mono text-xs text-[#E11D2E] uppercase">
                               {node.date}
                             </span>
                             <p className="mt-1 font-display text-xs font-bold leading-snug text-[#E4E4E7] line-clamp-2">
@@ -307,16 +308,16 @@ export default async function HomePage() {
         <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-end justify-between gap-4 pb-5 border-b border-[#0B0B0D] dark:border-white">
             <div>
-              <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#E11D2E] font-semibold">
-                Rubrik 02 • Ekonomi &amp; Finansial
+              <span className="font-mono text-xs uppercase tracking-[0.1em] text-[#E11D2E] font-semibold">
+                Ekonomi &amp; Finansial
               </span>
-              <h2 className="mt-1 font-display text-2xl sm:text-3xl font-extrabold tracking-[-0.03em]">
+              <h2 className="mt-1 font-serif text-2xl sm:text-3xl font-semibold tracking-[-0.02em]">
                 KAPITAL
               </h2>
             </div>
             <Link
               href="/rubrik/kapital"
-              className="inline-flex items-center gap-1.5 font-display text-xs font-bold uppercase tracking-[0.09em] hover:text-[#E11D2E] transition-colors"
+              className="inline-flex items-center gap-1.5 font-sans text-xs font-bold uppercase tracking-[0.08em] hover:text-[#E11D2E] transition-colors"
             >
               Lihat Semua Kapital
               <ArrowRight className="h-3.5 w-3.5" />
@@ -325,21 +326,29 @@ export default async function HomePage() {
 
           {/* Subtle Clean Data / Metric Callout Strip */}
           <div className="mt-6 grid grid-cols-2 lg:grid-cols-4 border border-[#E4E4E7] dark:border-[#27272A] bg-[#F4F4F0] dark:bg-[#141418] divide-y sm:divide-y-0 divide-x divide-[#E4E4E7] dark:divide-[#27272A]">
-            {KAPITAL_METRICS.map((metric) => (
-              <div key={metric.label} className="px-4 py-3.5 flex items-baseline justify-between gap-2">
-                <div>
-                  <span className="block font-mono text-[10px] uppercase tracking-[0.1em] text-[#52525B] dark:text-[#A1A1AA]">
-                    {metric.label}
-                  </span>
-                  <span className="mt-0.5 block font-display text-lg font-extrabold tracking-[-0.02em]">
-                    {metric.value}
+            {KAPITAL_METRICS.map((metric) => {
+              const trendColor =
+                metric.trend === "up"
+                  ? "text-emerald-600 dark:text-emerald-400"
+                  : metric.trend === "down"
+                  ? "text-rose-600 dark:text-rose-400"
+                  : "text-neutral-600 dark:text-neutral-400";
+              return (
+                <div key={metric.label} className="px-4 py-3.5 flex items-baseline justify-between gap-2">
+                  <div>
+                    <span className="block font-mono text-xs uppercase tracking-[0.08em] text-[#52525B] dark:text-[#A1A1AA]">
+                      {metric.label}
+                    </span>
+                    <span className="mt-0.5 block font-sans text-lg font-extrabold tracking-[-0.02em]">
+                      {metric.value}
+                    </span>
+                  </div>
+                  <span className={`font-mono text-xs font-semibold ${trendColor}`}>
+                    {metric.change}
                   </span>
                 </div>
-                <span className="font-mono text-[11px] font-semibold text-[#E11D2E]">
-                  {metric.change}
-                </span>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
           {/* Kapital Editorial Grid */}
@@ -356,7 +365,7 @@ export default async function HomePage() {
                     className="h-full w-full object-cover editorial-photo group-hover:scale-[1.03]"
                   />
                 </Link>
-                <div className="mt-4 flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.08em] text-[#52525B] dark:text-[#A1A1AA]">
+                <div className="mt-4 flex items-center gap-2 text-xs font-mono uppercase tracking-[0.08em] text-[#52525B] dark:text-[#A1A1AA]">
                   <span className="font-display font-bold text-[#E11D2E]">
                     {art.rubric}
                   </span>
@@ -395,8 +404,8 @@ export default async function HomePage() {
             <div className="lg:col-span-6 lg:pr-9 lg:border-r border-[#E4E4E7] dark:border-[#27272A]">
               <div className="flex items-end justify-between pb-4 border-b border-[#0B0B0D] dark:border-white">
                 <div>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#E11D2E] font-semibold">
-                    Rubrik 01
+                  <span className="font-mono text-xs uppercase tracking-[0.12em] text-[#E11D2E] font-semibold">
+                    Kebijakan Publik &amp; Hukum
                   </span>
                   <h2 className="font-display text-2xl font-extrabold tracking-[-0.03em]">
                     NASIONAL
@@ -428,7 +437,7 @@ export default async function HomePage() {
                         />
                       </div>
                       <div className="sm:col-span-7">
-                        <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#52525B] dark:text-[#A1A1AA]">
+                        <span className="font-mono text-xs uppercase tracking-[0.08em] text-[#52525B] dark:text-[#A1A1AA]">
                           {formatShortTime(art.published_at)} •{" "}
                           {art.author.full_name}
                         </span>
@@ -449,8 +458,8 @@ export default async function HomePage() {
             <div className="lg:col-span-6 lg:pl-9">
               <div className="flex items-end justify-between pb-4 border-b border-[#0B0B0D] dark:border-white">
                 <div>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#E11D2E] font-semibold">
-                    Rubrik 04
+                  <span className="font-mono text-xs uppercase tracking-[0.12em] text-[#E11D2E] font-semibold">
+                    Kultur Kota &amp; Teknologi
                   </span>
                   <h2 className="font-display text-2xl font-extrabold tracking-[-0.03em]">
                     URBAN &amp; TECH
@@ -482,7 +491,7 @@ export default async function HomePage() {
                         />
                       </div>
                       <div className="sm:col-span-7">
-                        <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#52525B] dark:text-[#A1A1AA]">
+                        <span className="font-mono text-xs uppercase tracking-[0.08em] text-[#52525B] dark:text-[#A1A1AA]">
                           {formatShortTime(art.published_at)} •{" "}
                           {art.author.full_name}
                         </span>
@@ -509,10 +518,10 @@ export default async function HomePage() {
         <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-end justify-between gap-4 pb-5 border-b border-[#0B0B0D] dark:border-white">
             <div>
-              <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#E11D2E] font-semibold">
-                Rubrik 05 • Esai &amp; Gagasan
+              <span className="font-mono text-xs uppercase tracking-[0.12em] text-[#E11D2E] font-semibold">
+                Esai &amp; Gagasan
               </span>
-              <h2 className="mt-1 font-display text-2xl sm:text-3xl font-extrabold tracking-[-0.03em]">
+              <h2 className="mt-1 font-serif text-2xl sm:text-3xl font-semibold tracking-[-0.02em]">
                 OPINI
               </h2>
             </div>
@@ -568,7 +577,7 @@ export default async function HomePage() {
                   </div>
                   <Link
                     href={`/rubrik/${getRubricSlug(art.rubric)}`}
-                    className="shrink-0 font-mono text-[10px] uppercase tracking-[0.1em] text-[#E11D2E]"
+                    className="shrink-0 font-mono text-xs uppercase tracking-[0.1em] text-[#E11D2E]"
                   >
                     ESAI
                   </Link>

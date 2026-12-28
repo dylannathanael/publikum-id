@@ -2,18 +2,13 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { Menu, Moon, Search, Sun, X } from "lucide-react";
 import { PublikumLockup, PublikumMonogram } from "@/components/brand/PublikumLogo";
 import { useTheme } from "@/components/providers/ThemeProvider";
+import { SearchModal } from "./SearchModal";
 import { ArticleSummary, RUBRICS } from "@/lib/types";
-import { formatIndonesianFullDate } from "@/lib/utils";
-
-const SearchModal = dynamic(
-  () => import("./SearchModal").then((m) => m.SearchModal),
-  { ssr: false }
-);
+import { formatIndonesianFullDate, isBreakingActive } from "@/lib/utils";
 
 interface SiteHeaderProps {
   articles: ArticleSummary[];
@@ -53,7 +48,7 @@ export function SiteHeader({ articles, breakingArticle }: SiteHeaderProps) {
     <>
       {/* Slim Top Utility Bar */}
       <div className="border-b border-[#E4E4E7] dark:border-[#27272A] bg-[#F4F4F0] dark:bg-[#0B0B0D] text-[#0B0B0D] dark:text-[#F8F8F6]">
-        <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-4 text-[11px] font-medium">
+        <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 h-10 flex items-center justify-between gap-4 text-xs font-medium">
           <div className="flex items-center gap-3 min-w-0">
             <span className="hidden sm:inline-block text-[#52525B] dark:text-[#A1A1AA] whitespace-nowrap">
               {todayDate}
@@ -62,10 +57,16 @@ export function SiteHeader({ articles, breakingArticle }: SiteHeaderProps) {
               |
             </span>
             <div className="flex items-center gap-2 min-w-0">
-              <span className="inline-flex items-center gap-1.5 text-[#E11D2E] font-bold uppercase tracking-[0.1em] shrink-0">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#E11D2E] live-dot-pulse" />
-                Terkini
-              </span>
+              {isBreakingActive(flashItem?.published_at, flashItem?.is_breaking ?? false) ? (
+                <span className="inline-flex items-center gap-1.5 text-[#E11D2E] font-bold uppercase tracking-[0.08em] shrink-0">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#E11D2E] live-dot-pulse" />
+                  Breaking
+                </span>
+              ) : (
+                <span className="inline-flex items-center gap-1.5 text-[#52525B] dark:text-[#A1A1AA] font-bold uppercase tracking-[0.08em] shrink-0">
+                  Terbaru
+                </span>
+              )}
               {flashItem ? (
                 <Link
                   href={`/berita/${flashItem.slug}`}
@@ -81,7 +82,7 @@ export function SiteHeader({ articles, breakingArticle }: SiteHeaderProps) {
             </div>
           </div>
 
-          <div className="hidden md:flex items-center gap-4 shrink-0 text-[11px]">
+          <div className="hidden md:flex items-center gap-4 shrink-0 text-xs">
             <Link
               href="/tentang"
               className="text-[#52525B] dark:text-[#A1A1AA] hover:text-[#0B0B0D] dark:hover:text-white transition-colors"
@@ -143,7 +144,7 @@ export function SiteHeader({ articles, breakingArticle }: SiteHeaderProps) {
                 <Link
                   key={rubric.slug}
                   href={href}
-                  className={`relative py-2 text-[12px] font-bold uppercase tracking-[0.09em] transition-colors ${
+                  className={`relative py-2 text-[13px] font-bold uppercase tracking-[0.07em] transition-colors ${
                     active
                       ? "text-[#E11D2E]"
                       : "text-[#0B0B0D] dark:text-[#F8F8F6] hover:text-[#E11D2E]"
@@ -164,11 +165,11 @@ export function SiteHeader({ articles, breakingArticle }: SiteHeaderProps) {
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Cari berita"
-              className="inline-flex items-center gap-2 px-3 py-2 border border-[#E4E4E7] dark:border-[#27272A] hover:border-[#0B0B0D] dark:hover:border-white text-[12px] font-semibold transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-3 py-2 border border-[#E4E4E7] dark:border-[#27272A] hover:border-[#0B0B0D] dark:hover:border-white text-[13px] font-semibold rounded-[2px] transition-colors cursor-pointer"
             >
-              <Search className="w-3.5 h-3.5" />
+              <Search className="w-4 h-4" />
               <span className="hidden sm:inline">Cari</span>
-              <kbd className="hidden md:inline-block ml-1 px-1.5 py-0.5 text-[10px] font-mono text-[#52525B] dark:text-[#A1A1AA] bg-[#F4F4F0] dark:bg-[#141418] border border-[#E4E4E7] dark:border-[#27272A]">
+              <kbd className="hidden md:inline-block ml-1 px-1.5 py-0.5 text-xs font-mono text-[#52525B] dark:text-[#A1A1AA] bg-[#F4F4F0] dark:bg-[#141418] border border-[#E4E4E7] dark:border-[#27272A]">
                 ⌘K
               </kbd>
             </button>

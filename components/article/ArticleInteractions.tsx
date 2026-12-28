@@ -44,29 +44,29 @@ export function ArticleShareBar({ title, slug }: ShareBarProps) {
   };
 
   return (
-    <div className="flex flex-wrap items-center gap-2">
-      <span className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.08em] text-[#52525B] dark:text-[#A1A1AA] mr-1">
+    <div className="flex flex-wrap sm:flex-nowrap items-center gap-1.5 shrink-0">
+      <span className="inline-flex items-center gap-1 text-xs font-mono uppercase tracking-[0.06em] text-[#52525B] dark:text-[#A1A1AA] mr-0.5 whitespace-nowrap">
         <Share2 className="h-3.5 w-3.5" />
         Bagikan
       </span>
       <button
         type="button"
         onClick={handleWhatsApp}
-        className="border border-[#E4E4E7] dark:border-[#27272A] px-3 py-1.5 text-[11px] font-display font-bold uppercase tracking-[0.06em] hover:border-[#0B0B0D] dark:hover:border-white hover:bg-[#0B0B0D] hover:text-white dark:hover:bg-white dark:hover:text-[#0B0B0D] transition-colors"
+        className="whitespace-nowrap border border-[#E4E4E7] dark:border-[#27272A] px-2.5 py-1.5 text-xs font-sans font-bold uppercase tracking-[0.04em] rounded-[2px] hover:border-[#0B0B0D] dark:hover:border-white hover:bg-[#0B0B0D] hover:text-white dark:hover:bg-white dark:hover:text-[#0B0B0D] transition-colors cursor-pointer"
       >
         WhatsApp
       </button>
       <button
         type="button"
         onClick={handleX}
-        className="border border-[#E4E4E7] dark:border-[#27272A] px-3 py-1.5 text-[11px] font-display font-bold uppercase tracking-[0.06em] hover:border-[#0B0B0D] dark:hover:border-white hover:bg-[#0B0B0D] hover:text-white dark:hover:bg-white dark:hover:text-[#0B0B0D] transition-colors"
+        className="whitespace-nowrap border border-[#E4E4E7] dark:border-[#27272A] px-2.5 py-1.5 text-xs font-sans font-bold uppercase tracking-[0.04em] rounded-[2px] hover:border-[#0B0B0D] dark:hover:border-white hover:bg-[#0B0B0D] hover:text-white dark:hover:bg-white dark:hover:text-[#0B0B0D] transition-colors cursor-pointer"
       >
         X / Twitter
       </button>
       <button
         type="button"
         onClick={handleCopy}
-        className="inline-flex items-center gap-1.5 border border-[#E4E4E7] dark:border-[#27272A] px-3 py-1.5 text-[11px] font-display font-bold uppercase tracking-[0.06em] hover:border-[#E11D2E] hover:text-[#E11D2E] transition-colors"
+        className="whitespace-nowrap inline-flex items-center gap-1 border border-[#E4E4E7] dark:border-[#27272A] px-2.5 py-1.5 text-xs font-sans font-bold uppercase tracking-[0.04em] rounded-[2px] hover:border-[#E11D2E] hover:text-[#E11D2E] transition-colors cursor-pointer"
       >
         {copied ? (
           <>
@@ -126,7 +126,7 @@ export function SmartBrevityBox({ points }: SmartBrevityBoxProps) {
               key={idx}
               className="flex items-start gap-3 text-[15px] leading-relaxed text-[#0B0B0D] dark:text-[#E4E4E7]"
             >
-              <span className="mt-1.5 font-mono text-[11px] font-bold text-[#E11D2E] shrink-0">
+              <span className="mt-1.5 font-mono text-xs font-bold text-[#E11D2E] shrink-0">
                 0{idx + 1}
               </span>
               <span>{point}</span>
