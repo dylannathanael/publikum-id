@@ -148,10 +148,8 @@ async function tryPexels(query) {
 
 async function tryWikimedia(query) {
   const apiUrl =
-    `https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*` +
-    `&generator=search&gsrnamespace=6&gsrlimit=12&gsrsearch=${encodeURIComponent(
-      `${query} filetype:bitmap`
-    )}` +
+    `https://commons.wikimedia.org/w/api.php?action=query&format=json` +
+    `&generator=search&gsrnamespace=6&gsrlimit=12&gsrsearch=${encodeURIComponent(query)}` +
     `&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1400`;
 
   const controller = new AbortController();
@@ -178,21 +176,22 @@ async function tryWikimedia(query) {
       const licenseUrl = stripHtml(meta.LicenseUrl?.value);
       if (!isAllowedWikimediaLicense(licenseShort, licenseUrl)) continue;
 
-      const downloadUrl = info.thumburl || info.url;
-      if (!downloadUrl || hasBlockedDomain(downloadUrl)) continue;
-
-      try {
-        const { buf, mime } = await fetchBufferWithTimeout(downloadUrl);
-        if (!isValidImageBuffer(buf, mime)) continue;
-        const artist = stripHtml(meta.Artist?.value).slice(0, 60) || "Wikimedia Commons";
-        return {
-          buf,
-          creditLine: `Foto: ${artist} / Wikimedia Commons (${licenseShort})`,
-          license: licenseShort,
-          sourceUrl: info.descriptionurl || info.url,
-        };
-      } catch {
-        continue;
+      const candidateUrls = [info.thumburl, info.url].filter(Boolean);
+      for (const downloadUrl of candidateUrls) {
+        if (hasBlockedDomain(downloadUrl)) continue;
+        try {
+          const { buf, mime } = await fetchBufferWithTimeout(downloadUrl);
+          if (!isValidImageBuffer(buf, mime)) continue;
+          const artist = stripHtml(meta.Artist?.value).slice(0, 60) || "Wikimedia Commons";
+          return {
+            buf,
+            creditLine: `Foto: ${artist} / Wikimedia Commons (${licenseShort})`,
+            license: licenseShort,
+            sourceUrl: info.descriptionurl || info.url,
+          };
+        } catch {
+          continue;
+        }
       }
     }
   } catch {
