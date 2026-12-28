@@ -23,7 +23,12 @@ export function loadEnvFiles(cwd = process.cwd()) {
       ) {
         val = val.slice(1, -1);
       }
-      if (process.env[key] === undefined || process.env[key] === "") {
+      const existing = process.env[key];
+      const isBadUrl =
+        key === "NEXT_PUBLIC_SUPABASE_URL" &&
+        existing &&
+        !/^https?:\/\//i.test(existing);
+      if (existing === undefined || existing === "" || isBadUrl) {
         process.env[key] = val;
       }
     }
