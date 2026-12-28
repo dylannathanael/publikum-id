@@ -6,6 +6,7 @@ import { PublikumMonogram } from "@/components/brand/PublikumLogo";
 import { EditorialAdSlot } from "@/components/ads/EditorialAdSlot";
 import { EditorialImage } from "@/components/media/EditorialImage";
 import { FokusCarousel } from "@/components/home/FokusCarousel";
+import { LiveLatestStrip } from "@/components/home/LiveLatestStrip";
 import { getPublishedArticles } from "@/lib/articles";
 import { KAPITAL_METRICS } from "@/lib/mock-articles";
 import {
@@ -18,8 +19,14 @@ import {
 export default async function HomePage() {
   const articles = await getPublishedArticles();
 
+  const newest = articles[0];
+  const featured = articles.find((a) => a.is_featured);
+  const newestTs = newest ? new Date(newest.published_at || newest.updated_at).getTime() : 0;
+  const featuredTs = featured ? new Date(featured.published_at || featured.updated_at).getTime() : 0;
   const leadArticle =
-    articles.find((a) => a.is_featured) ?? articles[0];
+    featured && newestTs - featuredTs < 24 * 60 * 60 * 1000
+      ? featured
+      : newest;
   const briefArticles = articles
     .filter((a) => a.id !== leadArticle?.id)
     .slice(0, 5);
@@ -37,6 +44,9 @@ export default async function HomePage() {
 
   return (
     <PublicShell>
+      {/* Live auto-synced strip for articles published after the last build */}
+      <LiveLatestStrip knownSlugs={articles.map((a) => a.slug)} />
+
       {/* ===================================================================== */}
       {/* 1. ABOVE-THE-FOLD HERO GRID (60% LEAD STORY / 40% THE BRIEF TERKINI) */}
       {/* ===================================================================== */}
