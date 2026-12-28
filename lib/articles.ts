@@ -76,7 +76,7 @@ async function fetchPublishedFromSupabase(): Promise<Article[]> {
         apikey: SUPABASE_ANON_KEY,
         Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
       },
-      cache: "no-store",
+      cache: "force-cache",
     });
     if (!res.ok) return [];
     const rows = (await res.json()) as Record<string, unknown>[];
