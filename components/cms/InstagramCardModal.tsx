@@ -201,11 +201,6 @@ export function InstagramCardModal({
         });
 
       loadedImage = await loadImg(article.cover_image_url);
-      if (!loadedImage && article.cover_image_url.startsWith("https://")) {
-        loadedImage = await loadImg(
-          `/api/cms/image-proxy?url=${encodeURIComponent(article.cover_image_url)}`
-        );
-      }
       if (!loadedImage) {
         setImgError(true);
       }

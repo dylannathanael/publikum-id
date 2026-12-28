@@ -16,6 +16,7 @@ import {
   Star,
 } from "lucide-react";
 import { Article, Profile } from "@/lib/types";
+import { cmsPatchArticle } from "@/lib/cms-client";
 import { formatArticleDate, getRoleLabel, getStatusLabel } from "@/lib/utils";
 import { InstagramCardModal } from "./InstagramCardModal";
 
@@ -89,13 +90,8 @@ export function DashboardClient({
     setBusyId(id);
     setFeedback(null);
     try {
-      const res = await fetch(`/api/cms/articles/${id}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      const data = await res.json();
-      if (!res.ok) {
+      const data = await cmsPatchArticle(id, payload);
+      if (data.error || !data.article) {
         setFeedback({
           type: "error",
           message: data.error || "Gagal memperbarui artikel.",

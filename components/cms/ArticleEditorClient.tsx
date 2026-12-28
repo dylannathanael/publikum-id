@@ -3,6 +3,7 @@
 import React, { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { cmsSaveArticle, cmsUploadMedia } from "@/lib/cms-client";
 import {
   AlertTriangle,
   ArrowDown,
@@ -180,11 +181,8 @@ export function ArticleEditorClient({
         quality: 0.82,
       });
 
-      const fd = new FormData();
-      fd.append("file", compressed.file);
-      const res = await fetch("/api/cms/upload", { method: "POST", body: fd });
-      const data = await res.json();
-      if (!res.ok) {
+      const data = await cmsUploadMedia(compressed.file);
+      if (data.error || !data.url) {
         setMessage({
           type: "error",
           text: data.error || "Gagal mengunggah foto.",
@@ -201,7 +199,7 @@ export function ArticleEditorClient({
         text:
           (data.storage === "supabase"
             ? "Foto diunggah ke Supabase Storage (news-media)."
-            : "Foto dimuat ke pratinjau redaksi (Mode Demo).") + compressionNote,
+            : "Foto disimpan lokal (siap disambung ke Supabase).") + compressionNote,
       });
     } catch {
       setMessage({ type: "error", text: "Gagal mengunggah berkas foto." });
@@ -275,33 +273,28 @@ export function ArticleEditorClient({
 
     setSaving(true);
     try {
-      const res = await fetch("/api/cms/articles", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          id: articleId,
-          title,
-          slug: slug || slugify(title),
-          deck,
-          rubric,
-          status: targetStatus,
-          is_breaking: isBreaking,
-          is_featured: isFeatured,
-          cover_image_url: coverUrl,
-          cover_image_caption: coverCaption,
-          cover_image_credit: coverCredit,
-          summary_points: summaryPoints,
-          timeline_events:
-            rubric === "KRONIK"
-              ? timelineEvents.filter((ev) => ev.date.trim() || ev.title.trim())
-              : [],
-          content_markdown: content,
-          tags,
-        }),
+      const data = await cmsSaveArticle({
+        id: articleId,
+        title,
+        slug: slug || slugify(title),
+        deck,
+        rubric,
+        status: targetStatus,
+        is_breaking: isBreaking,
+        is_featured: isFeatured,
+        cover_image_url: coverUrl,
+        cover_image_caption: coverCaption,
+        cover_image_credit: coverCredit,
+        summary_points: summaryPoints,
+        timeline_events:
+          rubric === "KRONIK"
+            ? timelineEvents.filter((ev) => ev.date.trim() || ev.title.trim())
+            : [],
+        content_markdown: content,
+        tags,
       });
 
-      const data = await res.json();
-      if (!res.ok) {
+      if (data.error || !data.article) {
         setMessage({
           type: "error",
           text: data.error || "Gagal menyimpan artikel.",

@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { AlertCircle, CheckCircle2, Shield, UserPlus } from "lucide-react";
 import { Profile, UserRole } from "@/lib/types";
+import { cmsCreateLocalProfile, cmsUpdateProfileRole } from "@/lib/cms-client";
 import { getRoleLabel } from "@/lib/utils";
 
 interface TeamManagementClientProps {
@@ -32,13 +33,8 @@ export function TeamManagementClient({
     setFeedback(null);
 
     try {
-      const res = await fetch("/api/cms/team", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ full_name: fullName, email, role, bio }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
+      const data = await cmsCreateLocalProfile({ full_name: fullName, email, role, bio });
+      if (data.error || !data.profile) {
         setFeedback({
           type: "error",
           message: data.error || "Gagal menambahkan anggota tim.",
@@ -66,13 +62,8 @@ export function TeamManagementClient({
     setBusyId(id);
     setFeedback(null);
     try {
-      const res = await fetch("/api/cms/team", {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id, role: nextRole }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
+      const data = await cmsUpdateProfileRole(id, nextRole);
+      if (data.error || !data.profile) {
         setFeedback({
           type: "error",
           message: data.error || "Gagal memperbarui peran.",
