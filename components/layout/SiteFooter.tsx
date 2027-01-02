@@ -179,7 +179,7 @@ export function SiteFooter() {
         </div>
 
         <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#52525B] dark:text-[#A1A1AA]">
-          <p>© 2026 PUBLIKUM (publikum.id). Hak cipta dilindungi.</p>
+          <p>© {new Date().getFullYear()} PUBLIKUM (publikum.id). Hak cipta dilindungi.</p>
           <p className="font-mono text-xs">
             Jakarta, Indonesia • Newsroom Digital Independen
           </p>
